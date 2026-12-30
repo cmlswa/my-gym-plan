@@ -10,15 +10,16 @@
 <meta name="apple-mobile-web-app-title" content="Gym week">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#16131c);--ink:light-dark(#1b1a17,#f6f3e6);--soft:light-dark(#5a5464,#b8afc6);--line:light-dark(#dcd5e6,#3d3549);--panel:light-dark(#f1eafb,#2a2138);--y:light-dark(#5e2ca5,#4b2388);--red:#d3262b;--act:light-dark(#5e2ca5,#c4a3f5)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#1b1a17;--soft:#5a5464;--line:#dcd5e6;--panel:#f1eafb;--y:#5e2ca5;--red:#d3262b;--act:#5e2ca5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#16131c;--ink:#f6f3e6;--soft:#b8afc6;--line:#3d3549;--panel:#2a2138;--y:#4b2388;--act:#c4a3f5}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16131c;--ink:#f6f3e6;--soft:#b8afc6;--line:#3d3549;--panel:#2a2138;--y:#4b2388;--act:#c4a3f5}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;padding-bottom:84px}
 .in{max-width:900px;margin:auto;padding:0 16px}
 h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
 h1{font-size:40px}h2{font-size:32px}h3{font-size:24px}p{margin:6px 0;max-width:65ch}
 button,select,input,textarea{font:inherit;color:inherit;min-height:44px;border-radius:8px}
-button{cursor:pointer}:focus-visible{outline:3px solid #2467d6;outline-offset:2px}
+button,summary{touch-action:manipulation}button{cursor:pointer}:focus-visible{outline:3px solid #2467d6;outline-offset:2px}
 .b,select,input,textarea{background:var(--bg);border:1.5px solid var(--line);padding:8px 12px}
 select,input,textarea{width:100%}
 .top :focus-visible{outline-color:#fff}.top{background:var(--y);color:#fff;padding:20px 0 16px}
@@ -31,7 +32,7 @@ select,input,textarea{width:100%}
 .day[aria-pressed=true] .n{background:#fff;color:#4b2388}
 main.in{padding-top:24px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.ex{border-top:2px solid var(--line);padding:16px 0}
+.ex{border-top:2px solid var(--line);padding:16px 0;position:relative}.ex h3{padding-right:48px}.x{position:absolute;top:6px;right:0;width:44px;height:44px;border:0;background:none;color:var(--soft);font:400 26px/1 system-ui,sans-serif;cursor:pointer}
 .sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:end}
 .set{width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);background:none;font-weight:700}
 .set[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
@@ -71,11 +72,11 @@ section[hidden]{display:none}
 <section id="v-progress" hidden></section>
 <section id="v-machines" hidden>
 <h2>Machine guide</h2>
-<p>Turn off anything your gym doesn't have or you don't like. Workouts swap in the closest match.</p>
+<p>Don't like one? Tap its X, and your workouts swap in the closest match.</p>
 <label for="q" class="muted">Search machines or muscles</label><input id="q" type="search" autocomplete="off">
 <div class="chips" id="areas"></div><div class="list" id="mlist"></div>
-<div class="note"><strong>Where this list comes from</strong><p>There is no official machine-by-machine list for every club. Machines marked "Listed in gym guides" are named in published Planet Fitness equipment guides and reviews. "Check your gym" ones are common in gyms, but those guides didn't name them. The squat rack, barbells and back extension machine were reported by a visitor. One guide says clubs have no squat racks and only fixed-weight barbells up to about 70 lb, so look before you plan around them.</p></div>
-<div class="note"><strong>Demo credits</strong><p>Exercise demos: <a href="https://github.com/yupipi93/open-exercises-3d">open-exercises-3d</a> by gym-week, used unchanged under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Body model adapted by them from <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Gauthier Kervyn, CC BY-SA 4.0) and <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p></div>
+
+<div class="note"><strong>Demo credits</strong><p>Exercise demos: <a href="https://github.com/yupipi93/open-exercises-3d" target="_blank" rel="noopener">open-exercises-3d</a> by gym-week, used unchanged under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Body model adapted by them from <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (Gauthier Kervyn, CC BY-SA 4.0) and <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p></div>
 </section>
 <section id="v-plan" hidden>
 <h2>My goal</h2><div id="aims"></div><p class="muted">"Toning" means building some muscle and staying active. Both goals build muscle and strength.</p><h3 style="margin-top:22px">Weight tips</h3><div class="aims" id="steady"></div><p class="muted">Staying at the same weight helps you keep the strength you have, but you will build less. You can also choose this for one exercise, under its steps.</p><h2 style="margin-top:26px">How many days a week?</h2><p>Pick a number for a ready-made week, or tap the exact days that suit you below.</p>
@@ -84,7 +85,7 @@ section[hidden]{display:none}
 <h3 style="margin-top:22px">What you do each day</h3><p>Change any day to any workout. For a day with no weights, choose "Cardio only".</p><div class="plan" id="plan"></div>
 <h3>Does this week cover what an adult needs?</h3><div id="needs"></div>
 <h3 style="margin-top:24px">How to progress</h3>
-<ol><li>Pick a weight where the last 2 reps feel hard but your form stays steady.</li><li>Tap in your reps and enter your weight. When you get every rep on all 3 sets, the app tells you to go up a step, unless you chose to keep your weights the same.</li><li>Stick with an exercise long enough to get stronger at it. If you stop improving, or after about 8 weeks, the app suggests one change.</li><li>Leave a day between workouts for the same muscles.</li></ol>
+<ol><li>Pick a weight where the last 2 reps feel hard but your form stays steady.</li><li>Tap in your reps and enter your weight. When you get every rep on all 3 sets, the app tells you to go up a step, unless you chose to keep your weights the same.</li><li>Stick with an exercise long enough to get stronger at it. If you stop improving, or after about 8 weeks, the app suggests one change.</li><li>Leave a day between workouts for the same muscles.</li><li>Cut a workout short? Leave the rest blank or tap Skip today. The app adds up to 2 missed exercises to a later workout that week, once those muscles have rested.</li></ol>
 <p><strong>Stop if you feel sharp pain, dizziness or chest pain.</strong> For a first visit, ask staff to show you the seat settings. If you have an injury or health condition, check with a doctor first.</p>
 <h3 style="margin-top:24px">Back up your log</h3>
 <p>Your plan and weights are saved only in this browser, on this phone. Clearing website data erases them.</p>
@@ -98,6 +99,9 @@ section[hidden]{display:none}
 <nav aria-label="Views"><div><button data-v="today">Workout</button><button data-v="progress">Progress</button><button data-v="machines">Machines</button><button data-v="plan">My week</button></div></nav>
 <script>
 {
+// Older iPhones don't have these two
+Object.hasOwn??=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+if(!Array.prototype.findLastIndex)Object.defineProperty(Array.prototype,'findLastIndex',{configurable:true,writable:true,value(f){for(let i=this.length-1;i>=0;i--)if(f(this[i],i,this))return i;return -1}});
 const $=i=>document.getElementById(i),D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],DL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 // id, name, area, movement group, muscles, listed in guides, steps
 const M=[
@@ -125,11 +129,13 @@ const M=[
 ['facepull','Cable face pulls','Upper body','face','Upper back and back of shoulders',1,['Set the cable at about face height with the rope on, and hold one end in each hand.','Step back and pull the rope toward your face, elbows high and out to the sides.','Squeeze your shoulder blades, then return slowly. Keep it light and do not lean back.']],
 ['curl','Bicep curl machine','Upper body','arm','Biceps',1,['Line your elbows up with the pivot.','Curl up without lifting your elbows.','Lower all the way, slowly.']],
 ['tri','Cable triceps pushdown','Upper body','arm','Back of arms',1,['Set the cable high, elbows at your sides.','Push down until your arms are straight.','Only your forearms should move.']],
+['bayes','Bayesian cable curl','Upper body','arm','Biceps, one arm at a time',0,['Clip a single handle to the lowest setting on a cable machine. Hold it in one hand and face away from the machine.','Step forward until the cable pulls your arm a little behind you. Stand tall with one foot in front.','Curl the handle up without letting your elbow swing forward.','Lower slowly until your arm is straight and you feel a stretch. Do all your reps, then switch arms.']],
 ['hammer','Dumbbell hammer curl','Upper body','arm','Biceps and forearms',1,['Hold dumbbells at your sides, palms facing in.','Curl up with your elbows still and palms facing each other.','Lower slowly, all the way down.']],
 ['triext','Dumbbell overhead triceps extension','Upper body','arm','Back of arms',1,['Hold one light dumbbell overhead with both hands.','Bend your elbows to lower it behind your head.','Straighten your arms without arching your back.']],
 ['ab','Ab crunch machine','Core','core','Abs',1,['Choose a light weight first.','Curl your ribs toward your hips.','Return slowly. Do not pull with your arms.']],
 ['roman','Roman chair back extension','Core','back','Lower back and glutes',1,['Pad sits just below your hip bones.','Hinge down with a flat back.','Rise until your body is straight, no higher.']],
 ['backext','Back extension machine','Core','back','Lower back',2,['Sit with your hips all the way back, feet flat, pad against your upper back.','Push back slowly until you are sitting tall or leaning back slightly.','Return slowly. Start light, and do not arch hard at the end.']],
+['decline','Weighted decline sit-up','Core','core','Abs and front of hips',0,['Set the bench to a small slope and hook your feet under the pads. Learn it with no weight first and enter 0.','Then hold a light dumbbell or plate against your chest, not behind your head.','Breathe out and curl up, ribs toward hips. Lower slowly.','Stop if your lower back hurts, and use less weight or a flatter bench.']],
 ['plank','Plank on a mat','Core','core','Whole core',1,['Forearms down, elbows under shoulders.','Make one straight line from head to heels.','Hold and keep breathing.']],
 ['toetap','Toe taps on a mat','Core','core','Lower abs',1,['Lie on your back, knees bent over your hips, shins level with the floor.','Press your lower back gently into the mat.','Lower one foot to tap the mat, bring it back, then switch sides.']],
 ['inout','In and outs on a mat','Core','core','Abs and front of hips',1,['Sit on the mat, lean back a little with a straight back, hands on the floor beside you.','Breathe out and pull your knees toward your chest.','Breathe in and stretch your legs out without touching the floor. Too hard? Tap your heels down each time.']],
@@ -144,13 +150,13 @@ const W={
 legs:{y:'Covers legs and hips, 2 of the 7 areas adults should train, and adds the lower back. The two biggest lifts come first, when you are fresh.',n:'Legs and glutes',c:'#d3262b',h:148,x:['legpress','rdl','thrust','abduct','adduct','roman','stairs'],strength:['legpress','rdl','thrust','legcurl','abduct','roman']},
 quads:{y:'Puts the front of the thighs first, with squats and presses that also build the glutes. Pair it with a hamstrings day, because squats and presses do little for the back of the thighs.',n:'Quads and glutes',c:'#b5460f',h:148,x:['legpress','goblet','thrust','legext','abduct','ab','toetap','stairs'],strength:['legpress','goblet','thrust','legext','abduct','ab','toetap']},
 hams:{y:'Puts the back of the thighs and the glutes first, bending at the hip and at the knee because each works the hamstrings differently. Pair it with a quads day.',n:'Hamstrings and glutes',c:'#8a1c3c',h:148,x:['rdl','thrust','legcurl','roman','abduct','plank','deadbug','stairs'],strength:['rdl','thrust','legcurl','roman','abduct','plank','deadbug']},
-upper:{y:'Covers chest, back, shoulders and arms, 4 of the 7 areas. It pairs pushing with pulling so neither side gets skipped. Arms come late because the big lifts already use them, and a short ab exercise finishes it.',n:'Upper body and arms',c:'#1a7fc4',h:148,x:['chest','lat','shoulder','cablerow','curl','tri','inout'],tone:['chest','lat','shoulder','cablerow','curl','tri','inout','tread']},
+upper:{y:'Covers chest, back, shoulders and arms, 4 of the 7 areas. It pairs pushing with pulling so neither side gets skipped. Arms come late because the big lifts already use them, and two ab exercises finish it.',n:'Upper body and arms',c:'#1a7fc4',h:148,x:['chest','lat','shoulder','cablerow','curl','tri','decline','inout'],tone:['chest','lat','shoulder','cablerow','curl','tri','decline','inout','tread']},
 back:{y:'All back: pulling down, pulling in, and the lower back. It leaves out chest and shoulders, so keep an upper body day in the week too.',n:'Back only',c:'#6b4a2b',h:140,x:['lat','cablerow','pullup','row','facepull','backext','deadbug','tread'],strength:['lat','cablerow','pullup','row','facepull','backext','deadbug']},
 legback:{y:'Legs, glutes and back in one visit. Leg and back lifts use different muscles, so one rests while the other works.',n:'Legs and back',c:'#9a3b1f',h:148,x:['legpress','lat','rdl','cablerow','thrust','abduct','backext','stairs'],strength:['legpress','lat','rdl','cablerow','thrust','abduct','backext']},
 thighback:{y:'Front and back of the thighs, plus the back. Leg and back lifts take turns, so one rests while the other works.',n:'Thighs and back',c:'#7a4a12',h:148,x:['legpress','lat','legext','cablerow','legcurl','backext','stairs'],strength:['legpress','lat','legext','cablerow','legcurl','backext']},
 upback:{y:'Chest and shoulders with extra back work. Pushes and pulls take turns, so one rests while the other works.',n:'Upper body and back',c:'#2a5f97',h:148,x:['chest','lat','shoulder','cablerow','row','facepull','backext','inout','tread'],strength:['chest','lat','shoulder','cablerow','row','facepull','backext','inout']},
-armback:{y:'Back first, then arms. Pulling lifts already work the biceps, so the arm exercises come after them.',n:'Arms and back',c:'#3f6b4f',h:140,x:['lat','cablerow','curl','tri','hammer','backext','deadbug','tread'],strength:['lat','cablerow','curl','tri','hammer','backext','deadbug']},
-arms:{y:'Direct work for the front and back of the arms. Presses and pulls on upper body days already train them, so this is extra, and it lands away from those days so your arms can recover.',n:'Arms and core',c:'#4f7d2b',h:118,x:['curl','tri','hammer','triext','ab','toetap','deadbug','stairs'],strength:['curl','tri','hammer','triext','ab','toetap','deadbug']},
+armback:{y:'Back first, then arms. Pulling lifts already work the biceps, so the arm exercises come after them.',n:'Arms and back',c:'#3f6b4f',h:140,x:['lat','cablerow','bayes','tri','hammer','backext','deadbug','tread'],strength:['lat','cablerow','bayes','tri','hammer','backext','deadbug']},
+arms:{y:'Direct work for the front and back of the arms. Presses and pulls on upper body days already train them, so this is extra, and it lands away from those days so your arms can recover.',n:'Arms and core',c:'#4f7d2b',h:118,x:['curl','tri','bayes','triext','hammer','decline','toetap','deadbug','stairs'],strength:['curl','tri','bayes','triext','hammer','decline','toetap','deadbug']},
 fullA:{y:'Touches nearly every area in one visit, so two of these a week reach the twice-a-week target. It suits weeks with fewer gym days, or catching up after a gap.',n:'Full body A',c:'#1b1a17',h:132,x:['legpress','chest','cablerow','legcurl','curl','ab','tread'],strength:['legpress','chest','cablerow','rdl','curl','ab','tread']},
 fullB:{y:'Covers the same areas as Full body A with different lifts, so two of these a week reach the twice-a-week target. Big lifts come first, core and cardio last.',n:'Full body B',c:'#c2407f',h:132,x:['goblet','rdl','lat','shoulder','tri','plank','stairs']},
 cardio:{y:'Counts toward the 150 minutes of moderate cardio adults need each week. It also gives legs, chest and back a break from lifting.',n:'Cardio only',c:'#0b7a6f',h:104,x:['tread','stairs']},
@@ -180,7 +186,7 @@ const aims=p=>`<div class="aims">${Object.keys(AIM).map(a=>`<button class="b" id
 // Weight tips: 3 sets at the top of the rep range means go up a step
 const MAT={plank:'3 holds of 20 to 30 seconds',toetap:'3 sets of 10 taps on each side, slow and steady',inout:'3 sets of 8 to 12, slow and steady',deadbug:'3 sets of 8 on each side, slow and steady'};
 const lift=m=>m.a!=='Cardio'&&!(m.id in MAT),rg=m=>(AIM[S.aim]||BASE)[big(m)?'big':'small'],top=m=>rg(m)[1],low3=m=>rg(m)[0];
-const step=(m,up)=>m.id==='pullup'?(up?'set one step less help':'set one step more help'):m.id==='thrust'?(up?'use the next bar up or add the smallest plates':'use a lighter bar or take a little weight off'):m.id.startsWith('bb')||m.id==='rack'||m.id==='smith'?(up?'add the smallest plates':'take a little weight off'):['goblet','rdl','hammer','triext'].includes(m.id)?(up?'pick the next dumbbell up':'pick the next dumbbell down'):(up?'go up one step on the stack':'go down one step on the stack');
+const step=(m,up)=>m.id==='pullup'?(up?'set one step less help':'set one step more help'):m.id==='thrust'?(up?'use the next bar up or add the smallest plates':'use a lighter bar or take a little weight off'):m.id.startsWith('bb')||m.id==='rack'||m.id==='smith'?(up?'add the smallest plates':'take a little weight off'):['goblet','rdl','hammer','triext','decline'].includes(m.id)?(up?'pick the next dumbbell up':'pick the next dumbbell down'):(up?'go up one step on the stack':'go down one step on the stack');
 const amt=(m,w)=>m.id==='pullup'?`${w} lb of help`:`${w} lb`;
 // What an entry with all 3 sets done says about next time
 // She can choose to stay at her weight, for everything or for one exercise
@@ -194,7 +200,7 @@ const moved=e=>(e.g||null)!==(S.aim||null);
 const shift=(m,e)=>held(m.id)&&top(m)<=(AIM[e.g]||BASE)[big(m)?'big':'small'][1]?`Your goal now calls for fewer reps. Stay at ${amt(m,e.w)}, as you chose.`:top(m)>(AIM[e.g]||BASE)[big(m)?'big':'small'][1]?`Your goal now calls for more reps, so ${step(m,0)}.`:`Your goal now calls for fewer, heavier reps. If your form is steady, ${step(m,1)}.`;
 const whole=e=>e&&e.s.filter(Boolean).length===3&&e.r?.length===3&&e.r.every(x=>x>0);
 const P={'1 day':['fullA','rest','rest','rest','rest','rest','rest'],'2 days':['fullA','rest','rest','fullB','rest','rest','rest'],'3 days':['legback','rest','upper','rest','fullA','rest','rest'],'4 days':['quads','upback','rest','hams','upper','rest','rest'],'5 days':['upper','quads','armback','hams','upper','rest','rest'],'6 days':['upper','quads','armback','hams','upback','legs','rest']};
-const KEY='gymweek1',fresh=()=>({week:[...P['3 days']],off:[],swap:{},log:{},pick:null,no:[],aim:null,car:{},plus:[],keep:{},first:null,steady:false,stay:[],v:2});
+const KEY='gymweek1',fresh=()=>({week:[...P['3 days']],off:[],swap:{},log:{},pick:null,no:[],aim:null,car:{},plus:[],keep:{},first:null,steady:false,stay:[],todo:{},skip:{},extra:{},more:{},was:{},at:null,v:2});
 const obj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 // First day: the app has no history, so she says what she trained yesterday
 const YEST={legs:'Legs',upper:'Upper body, back or arms',both:'Both',none:'Nothing'};
@@ -206,6 +212,10 @@ const clean=o=>{const s=fresh();if(!obj(o))return s;
  s.steady=o.steady===true;if(Array.isArray(o.stay))s.stay=o.stay.filter(i=>Object.hasOwn(by,i));
  if(obj(o.keep))for(const i in o.keep)if(Object.hasOwn(by,i)&&/^\d{4}-\d\d-\d\d$/.test(o.keep[i]))s.keep[i]=o.keep[i];
  if(obj(o.first)&&Object.hasOwn(YEST,o.first.a))s.first={d:String(o.first.d),a:o.first.a};
+ for(const n of['todo','skip','extra'])if(obj(o[n]))for(const d of Object.keys(o[n]).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)&&Array.isArray(o[n][d])).sort().slice(-14))s[n][d]=o[n][d].filter(i=>Object.hasOwn(by,i));
+ if(obj(o.was))for(const d of Object.keys(o.was).sort().slice(-21))if(/^\d{4}-\d\d-\d\d$/.test(d)&&Object.hasOwn(W,o.was[d]))s.was[d]=o.was[d];
+ if(obj(o.at)&&Number.isFinite(o.at.t))s.at={d:String(o.at.d),t:o.at.t};
+ if(obj(o.more))for(const k in o.more)if(Object.hasOwn(W,k)&&k!=='rest'&&Array.isArray(o.more[k]))s.more[k]=[...new Set(o.more[k].filter(i=>Object.hasOwn(by,i)&&by[i].a!=='Cardio'))];
  if(Array.isArray(o.plus))s.plus=o.plus.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).slice(-30);
  if(obj(o.car))for(const k in o.car)if(Object.hasOwn(W,k)&&k!=='rest'&&Array.isArray(o.car[k]))s.car[k]=o.car[k].filter(x=>Array.isArray(x)&&Object.hasOwn(by,x[0])&&by[x[0]].a==='Cardio').slice(0,5).map(x=>[x[0],mm(x[1])]);
  if(Array.isArray(o.no))s.no=o.no.filter(i=>Object.hasOwn(by,i));
@@ -214,7 +224,7 @@ const clean=o=>{const s=fresh();if(!obj(o))return s;
  if(obj(o.log))for(const d in o.log)if(/^\d{4}-\d\d-\d\d$/.test(d)&&obj(o.log[d])){s.log[d]={};for(const i in o.log[d]){const e=o.log[d][i];if(Object.hasOwn(by,i)&&obj(e))s.log[d][i]={s:Array.isArray(e.s)?e.s.slice(0,3).map(Boolean):[],r:Array.isArray(e.r)?e.r.slice(0,3).map(x=>Math.min(15,Math.max(0,Math.floor(+x)||0))):[],g:Object.hasOwn(AIM,e.g)?e.g:null,...(e.m?{m:mm(e.m)}:{}),w:String(e.w??'').replace(/[^\d.]/g,'').slice(0,6)}}}
  return s};
 let S=fresh();try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{$('count').textContent='Saving is off in this browser'}};
+let noSave=false;const NOSAVE='Saving is off in this browser',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));noSave=false}catch{noSave=true;$('count').textContent=NOSAVE}};
 const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const wd=()=>(new Date().getDay()+6)%7,today=()=>iso(new Date());
 const dateOf=i=>{const d=new Date();d.setDate(d.getDate()-wd()+i);return iso(d)};
@@ -224,22 +234,23 @@ const ago=d=>Math.round((new Date(today()+'T12:00')-new Date(d+'T12:00'))/864e5)
 const goal=()=>S.week.filter(w=>w!=='rest').length;
 const AR={legs:['Legs'],quads:['Legs'],hams:['Legs'],arms:['Upper body'],back:['Upper body'],legback:['Legs','Upper body'],thighback:['Legs','Upper body'],upback:['Upper body'],armback:['Upper body'],upper:['Upper body'],fullA:['Legs','Upper body'],fullB:['Legs','Upper body'],cardio:[],rest:[]};
 // What to do today, from past days only, so it stays put while she ticks sets
-function suggest(){
- const plan=S.week[wd()],H=Object.keys(S.log).filter(d=>ago(d)>0&&did(d)).sort((a,b)=>ago(a)-ago(b));
- if(!H.length){const a=S.first?.d===today()?S.first.a:null,hits=x=>AR[plan].includes(x);
+function suggest(i=wd(),L=S.log){
+ const at=dateOf(i),ago=d=>Math.round((new Date(at+'T12:00')-new Date(d+'T12:00'))/864e5),did=d=>Object.values(L[d]||{}).some(e=>e.s.some(Boolean));
+ const plan=S.week[i],H=Object.keys(L).filter(d=>ago(d)>0&&did(d)).sort((a,b)=>ago(a)-ago(b));
+ if(!H.length){const a=S.first?.d===at?S.first.a:null,hits=x=>AR[plan].includes(x);
   if(a==='both')return{k:'cardio',why:'You trained everything yesterday, so easy cardio or rest is the best start.'};
   if(a==='legs')return plan==='rest'||hits('Legs')?{k:'upper',why:'You did legs yesterday, so start with your upper body while they recover.'}:{k:plan,why:`You did legs yesterday, and ${low(W[plan].n)} lets them recover.`};
   if(a==='upper')return plan==='rest'||hits('Upper body')?{k:'legs',why:'You did upper body yesterday, so start with your legs while it recovers.'}:{k:plan,why:`You did upper body yesterday, and ${low(W[plan].n)} lets it recover.`};
   return plan==='rest'?{k:'fullA',why:'A full body workout is the best start on a free day. It covers all your main muscles and finds your starting weights.'}:{k:plan,why:`${W[plan].n} is planned today, and it fits the rest of your week.`}}
- const hit=(d,a)=>Object.entries(S.log[d]).some(([i,e])=>by[i].a===a&&e.s.some(Boolean)),since=a=>{const d=H.find(d=>hit(d,a));return d?ago(d):Infinity};
- const g=ago(H[0]),l=since('Legs'),u=since('Upper body'),near=Math.min(l,u),full=S.log[H[0]].chest?'fullB':'fullA';
+ const hit=(d,a)=>Object.entries(L[d]).some(([n,e])=>by[n].a===a&&e.s.some(Boolean)),since=a=>{const d=H.find(d=>hit(d,a));return d?ago(d):Infinity};
+ const g=ago(H[0]),l=since('Legs'),u=since('Upper body'),near=Math.min(l,u),full=L[H[0]].chest?'fullB':'fullA';
  const gap=g===1?'You worked out yesterday.':`You haven't worked out in ${g} days.`,say=(k,why)=>({k,why:gap+' '+why});
- const met=H.filter(d=>ago(d)<=wd()).length>=goal()&&goal()>0?" You've already hit your goal this week, so this one is a bonus.":'';
+ const met=H.filter(d=>ago(d)<=i).length>=goal()&&goal()>0?" You've already hit your goal this week, so this one is a bonus.":'';
  const strong=n=>H.some(d=>ago(d)===n&&(hit(d,'Legs')||hit(d,'Upper body')));
  if(g>=7)return say(full,'Ease back in with your full body, a little lighter than last time.');
  // Which leg day is due: the other half of the last one, or everything if legs come up once a week
- const front=['squat','quad'],lastLeg=H.find(d=>hit(d,'Legs')),gs=lastLeg?Object.entries(S.log[lastLeg]).filter(([,e])=>e.s.some(Boolean)).map(([i])=>by[i].g):[],hadQ=gs.some(x=>front.includes(x)),hadH=gs.includes('ham');
- const leg=S.week.filter(k=>AR[k].includes('Legs')).length<2||hadQ===hadH?'legs':hadQ?'hams':'quads',yest=gs=>H.some(d=>ago(d)===1&&Object.entries(S.log[d]).some(([i,e])=>gs.includes(by[i].g)&&e.s.some(Boolean))),
+ const front=['squat','quad'],lastLeg=H.find(d=>hit(d,'Legs')),gs=lastLeg?Object.entries(L[lastLeg]).filter(([,e])=>e.s.some(Boolean)).map(([n])=>by[n].g):[],hadQ=gs.some(x=>front.includes(x)),hadH=gs.includes('ham');
+ const leg=S.week.filter(k=>AR[k].includes('Legs')).length<2||hadQ===hadH?'legs':hadQ?'hams':'quads',yest=gs=>H.some(d=>ago(d)===1&&Object.entries(L[d]).some(([n,e])=>gs.includes(by[n].g)&&e.s.some(Boolean))),
  ready=plan==='back'?!yest(['pull','row','face','back']):plan==='arms'?!yest(['arm']):plan==='armback'?!yest(['arm','pull','row','face','back']):plan!=='rest'&&!AR[plan].some(a=>since(a)===1);
  if(!ready&&strong(1)&&strong(2)&&strong(3))return say('cardio','That makes three strength days in a row, so go easy with cardio, or rest.'+met);
  if(l===1&&u===1)return say('cardio','That worked your legs and upper body, so let your muscles recover with easy cardio, or rest.'+met);
@@ -267,33 +278,74 @@ const flip=i=>{const was=daysOn(),on=was.includes(i)?was.filter(x=>x!==i):[...wa
  if(own)S.week[i]=on.includes(i)?w[i]:'rest';else S.week=w;
  S.pick=null;save();draw()};
 const picked=()=>S.pick?.d===today()?S.pick.k:null;
-const kind=i=>i!==wd()?S.week[i]:picked()??(S.week[i]==='rest'?'rest':suggest().k);
+// Which workout a past day held: the one she chose or logged there, else the closest match to what she did, else the plan
+const guess=(d,plan)=>{const ids=Object.keys(S.log[d]||{}).filter(i=>S.log[d][i].s.some(Boolean)),fit=k=>X(k).filter(o=>ids.includes(S.swap[k+':'+o]||o)).length;
+ return Object.keys(W).filter(k=>k!=='rest').reduce((a,k)=>fit(k)>fit(a)||fit(k)===fit(a)&&a!==plan&&fit(k)&&X(k).length<X(a).length?k:a,plan)};
+const kind=i=>i<wd()?S.was[dateOf(i)]??(S.pick?.d===dateOf(i)?S.pick.k:null)??(did(dateOf(i))?guess(dateOf(i),S.week[(i+7)%7]):S.week[(i+7)%7]):i!==wd()?ahead()[i]:picked()??(did(today())?S.was[today()]??guess(today(),S.week[i]):S.week[i]==='rest'?'rest':suggest().k);
+// The rest of this week, picked from what she has logged so far and assuming each day before it gets done
+const ahead=steady=>{const L={...S.log},w=[...S.week],t=wd(),fill=(i,k)=>{if(k!=='rest')L[dateOf(i)]=Object.fromEntries(X(k).map(id=>[id,{s:[true]}]))};
+ if(steady||!did(today()))fill(t,kind(t));
+ for(let i=t+1;i<7;i++)if(w[i]!=='rest'){w[i]=suggest(i,L).k;fill(i,w[i])}return w};
 let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY))}catch{}renew(raw,S);
 let sel=wd(),area='All',view='today',seen=today();
+// Starting a later day's workout today makes it today's workout
+const early=()=>{if(sel<=wd()||did(today()))return false;const x=S.extra[dateOf(sel)];S.pick={d:today(),k:kind(sel)};if(x)S.extra[today()]=[...new Set([...(S.extra[today()]||[]),...x])];if(plused())S.plus=[...S.plus.filter(d=>d!==today()),today()];sel=wd();return true};
+// Entries are saved to the day she is looking at; a day still to come saves to today
+const logDay=()=>sel<wd()?dateOf(sel):today();
+// A workout that runs past midnight stays on the day it started
+const yday=()=>dateOf(wd()-1);
+const late=()=>S.at?.d===yday()&&Date.now()-S.at.t<108e5;
+const roll=()=>{if(seen===today())return;const wk=Math.round((new Date(dateOf(0)+'T12:00')-new Date(seenWeek+'T12:00'))/6048e5);seen=today();seenWeek=dateOf(0);sel-=7*wk;if(sel<-1)sel=wd();over=sel!==wd();if(over&&shown?.d===dateOf(sel)&&!S.was[shown.d])S.was[shown.d]=shown.k;const p=$('v-today').querySelector('p');if(p&&over)p.textContent=p.textContent.replace(', today','');bar()};
+let shown=null,over=late(),seenWeek=dateOf(0);if(over)sel=wd()-1;
+const dayName=()=>DL[(sel+7)%7];
 const has=id=>!S.off.includes(id)&&!S.no.includes(id);
 // Cardio for a workout: her own machines and minutes, or the default
 const aero=M.filter(m=>m.a==='Cardio').map(m=>m.id);
 const cars=k=>{const src=S.car[k]||X(k).filter(o=>by[o].a==='Cardio').map(o=>[S.swap[k+':'+o]||o,15]),out=[],used=x=>out.some(e=>e.id===x);
  src.forEach(([id,min],j)=>{if(!has(id)||used(id))id=['tread','stairs'].find(x=>has(x)&&!used(x)&&!src.some(s=>s[0]===x));if(id)out.push({id,i:100+j,o:id,min})});return out};
 const share=(ids,total)=>ids.map((id,j)=>[id,mm(Math.floor(total/ids.length)+(j<total%ids.length?1:0))]);
-const setCar=(k,a)=>{S.car[k]=a;const L=S.log[today()]||{};for(const [id,min] of a)if(L[id]?.s[0])L[id].m=min;save();draw()};
+const setCar=(k,a)=>{S.car[k]=a;const L=sel<=wd()&&S.log[logDay()]||{};for(const [id,min] of a)if(L[id]?.s[0])L[id].m=min;save();draw()};
+// Exercises she added herself, to one day or to every time she does a workout. Big lifts go after the last big one, core goes last
+const mine=(out,k,ids,own)=>{for(const x of ids||[]){const o='+'+x,s=S.swap[k+':'+o],id=s&&has(s)?s:x,m=by[id];if(!has(id)||out.some(e=>e.id===id))continue;
+ let at=big(m)?out.findLastIndex(e=>big(by[e.id]))+1:out.findIndex(e=>(m.g==='core'?['cardio']:['core','cardio']).includes(by[e.id].g));if(at<0)at=out.length;out.splice(at,0,{id,i:'m'+x,o,own,src:x})}};
+// Arm exercises are only replaced by one for the same side of the arm
+const tric=m=>['tri','triext'].includes(m.id);
 const list=(k,plus)=>{const out=[];X(k).filter(o=>by[o].a!=='Cardio').forEach((o,i)=>{let id=S.swap[k+':'+o]||o;
- if(!has(id)||out.some(e=>e.id===id)){const g=by[o];id=[o,...M.filter(m=>m.g===g.g).map(m=>m.id),...M.filter(m=>m.a===g.a).map(m=>m.id)].find(x=>has(x)&&!out.some(e=>e.id===x)&&!X(k).includes(x)||x===o&&has(o)&&!out.some(e=>e.id===o))}
+ if(!has(id)||out.some(e=>e.id===id)){const g=by[o];id=[o,...M.filter(m=>m.g===g.g&&(g.g!=='arm'||tric(m)===tric(g))).map(m=>m.id),...(g.g==='arm'?[]:M.filter(m=>m.a===g.a)).map(m=>m.id)].find(x=>has(x)&&!out.some(e=>e.id===x)&&!X(k).includes(x)||x===o&&has(o)&&!out.some(e=>e.id===o))}
  if(id)out.push({id,i,o})});if(plus&&canPlus(k)){const pulls=['lat','cablerow','row','pullup'].filter(o=>!X(k).includes(o)).slice(0,2);
   for(const o of[...pulls,'backext']){let id=S.swap[k+':'+o]||o;const no=x=>!has(x)||out.some(e=>e.id===x);if(no(id))id=M.filter(m=>m.g===by[o].g||by[o].g!=='back'&&['pull','row'].includes(m.g)).map(m=>m.id).find(x=>!no(x)&&!pulls.includes(x));if(!id)continue;
    let at=o==='backext'?out.findIndex(e=>by[e.id].g==='core'):out.findLastIndex(e=>big(by[e.id]))+1;if(at<0)at=out.length;out.splice(at,0,{id,i:'b'+o,o})}}
- return[...out,...cars(k)]};
+ mine(out,k,S.more[k],'all');return[...out,...cars(k)]};
 // Back added to one day's workout; back days already have it
 const canPlus=k=>!['rest','cardio'].includes(k)&&!X(k).includes('backext');
-const plused=()=>S.plus.includes(dateOf(sel)),items=k=>list(k,plused());
+const plused=()=>S.plus.includes(dateOf(sel)),base=k=>list(k,plused()).filter(e=>by[e.id].a!=='Cardio');
+// Exercises left out in the past 6 days that fit today: not coming up in the next 2 days, and their muscles are rested
+const missed=k=>{if(['rest','cardio'].includes(k))return[];const w7=ahead(true),next=i=>wd()+i<7?w7[wd()+i]:S.week[(wd()+i)%7],now=base(k).map(e=>e.id),soon=[1,2].flatMap(i=>list(next(i)).map(e=>e.id)),out=[];
+ for(const d of Object.keys(S.todo).filter(d=>ago(d)>0&&ago(d)<7&&did(d)).sort().reverse())for(const id of S.todo[d]){const a=by[id].a,after=o=>Object.keys(o).filter(x=>x>d&&ago(x)>0);
+  if(!has(id)||S.log[d][id]?.s.some(Boolean)||now.includes(id)||X(k).includes(id)||soon.includes(id)||out.some(e=>e.id===id))continue;
+  if(after(S.log).some(x=>S.log[x][id]?.s.some(Boolean))||after(S.skip).some(x=>S.skip[x].includes(id)))continue;
+  if(a==='Core'&&[...now,...out.map(e=>e.id)].some(x=>by[x].g===by[id].g))continue;
+  if(a!=='Core'&&!AR[k].includes(a)&&(Object.keys(S.log).some(x=>ago(x)===1&&done(x).some(([i])=>by[i].a===a))||AR[next(1)].includes(a)))continue;
+  out.push({id,d})}
+ const w=e=>big(by[e.id])?0:by[e.id].g==='core'?2:1;return out.sort((x,y)=>w(x)-w(y)).slice(0,2)};
+const skipped=()=>sel<=wd()&&S.skip[logDay()]||[];
+const full=k=>{const out=list(k,plused());mine(out,k,S.extra[dateOf(sel)],'day');if(sel===wd())for(const {id:o,d} of missed(k)){if(out.some(e=>e.id===o))continue;const s=S.swap[k+':'+o],id=s&&has(s)&&!out.some(e=>e.id===s)?s:o;let at=big(by[id])?out.findLastIndex(e=>big(by[e.id]))+1:out.findIndex(e=>['core','cardio'].includes(by[e.id].g));if(at<0)at=out.length;out.splice(at,0,{id,i:'c'+o,o,from:d})}
+ // Anything else she logged that day stays in view, so nothing counted is hidden
+ if(sel<=wd())for(const [id,e] of Object.entries(S.log[logDay()]||{}))if(by[id].a!=='Cardio'&&e.s.some(Boolean)&&(sel<wd()||has(id))&&!out.some(x=>x.id===id))out.push({id,i:'l'+id,o:id,left:true});return out};
+const items=k=>full(k).filter(e=>!skipped().includes(e.id));
+const dayOf=d=>DL[(new Date(d+'T12:00').getDay()+6)%7];
+const catchBox=k=>{const c=items(k).filter(e=>e.from);return c.length?`<div class="note" id="catch"><strong>Catching up</strong><p>Added today because you didn't get to ${c.length>1?'them':'it'}: ${c.map(e=>`${low(by[e.o].n)} (${dayOf(e.from)})`).join(', ')}. Short on time? Tap Skip today.</p></div>`:''};
+const addBox=k=>{const now=full(k).map(e=>e.id),free=M.filter(m=>m.a!=='Cardio'&&has(m.id)&&!now.includes(m.id));if(!free.length)return'';
+ return`<div class="note" id="adder"><label for="xadd"><strong>Add an exercise</strong></label><select id="xadd"><option value="">Choose an exercise</option>${['Legs','Upper body','Core'].map(a=>{const g=free.filter(m=>m.a===a);return g.length?`<optgroup label="${a}">${g.map(m=>`<option value="${m.id}">${m.n}</option>`).join('')}</optgroup>`:''}).join('')}</select><div class="chips" style="margin-top:8px"><button class="b" id="xa-day" data-xadd="day">Just ${sel===wd()?'today':dayName()}</button><button class="b" id="xa-all" data-xadd="all">Every "${W[k].n}" workout</button></div><p id="xmsg" role="status"></p></div>`};
+const skipBox=k=>{const c=full(k).filter(e=>skipped().includes(e.id));return c.length?`<div class="note" id="skipped"><strong>Skipped${sel===wd()?' today':''}</strong><p>${sel===wd()?'The app will fit these in later this week if it can.':''}</p><div class="chips">${c.map(e=>`<button class="b" id="pb-${e.id}" data-put="${e.id}">Put back ${low(by[e.id].n)}</button>`).join('')}</div></div>`:''};
 // When to change an exercise: 3 workouts with no progress, or about 8 weeks. One at a time, to a lift that works the muscle differently
-const ALT={legpress:[['goblet','You hold the weight and balance yourself, so your core works too.'],['smith','You stand and squat, so your glutes and core do more.'],['rack','You balance the bar yourself, so your whole body works.']],
+const ALT={bayes:[['curl','The machine keeps your elbows still, so you can focus on lifting more.'],['bbcurl','Both arms work together, so you can use more weight.']],decline:[['ab','You sit up straight and the machine guides you, so it is easier to add weight in small steps.']],ab:[['decline','You lift your upper body against gravity, so your hips help too.']],legpress:[['goblet','You hold the weight and balance yourself, so your core works too.'],['smith','You stand and squat, so your glutes and core do more.'],['rack','You balance the bar yourself, so your whole body works.']],
 goblet:[['legpress','The machine steadies you, so your legs can push more weight.'],['smith','The bar goes on your back, so your arms no longer limit you.']],smith:[['legpress','It takes the load off your back and lets your legs push harder.'],['goblet','You balance yourself instead of following the rails.']],rack:[['legpress','It takes the load off your back and lets your legs push harder.'],['goblet','The weight sits in front, which keeps you more upright.']],
 rdl:[['legcurl','It works your hamstrings by bending your knees instead of your hips.'],['bbrdl','A bar lets you use more weight than dumbbells.']],bbrdl:[['legcurl','It works your hamstrings by bending your knees instead of your hips.'],['rdl','Dumbbells let each side work on its own.']],legcurl:[['rdl','It works your hamstrings by bending at the hips, which also trains your glutes.'],['bbrdl','It works your hamstrings by bending at the hips, which also trains your glutes.']],
 legext:[['goblet','It works your thighs together with your glutes and core.'],['smith','It works your thighs together with your glutes and core.']],thrust:[['roman','It works your glutes and lower back without a bar on your hips.'],['smith','Squats work your glutes together with your thighs.']],abduct:[['roman','It works a different part of your glutes by straightening your hips.']],
 chest:[['pec','Your arms sweep together instead of pressing, so your chest works without your triceps.'],['bbbench','You balance the bar yourself, so more muscles help.']],pec:[['chest','Pressing brings in your shoulders and triceps, so you can use more weight.']],bbbench:[['pec','Your arms sweep together instead of pressing, so your chest works without your triceps.'],['chest','The machine steadies the weight, so you can focus on pushing.']],
 lat:[['pullup','You lift your own body instead of pulling a bar down.']],pullup:[['lat','You stay seated, so it is easier to adjust the weight in small steps.']],row:[['cablerow','You hold yourself steady, so your core works too.'],['bbrow','You hold yourself up while you pull, so your lower back works too.']],cablerow:[['row','The seat steadies you, so you can focus on your middle back.'],['bbrow','You hold yourself up while you pull, so your lower back works too.']],bbrow:[['row','The seat rests your lower back.'],['cablerow','The cable keeps a steady pull and is easier on your lower back.']],
-curl:[['hammer','Palms facing in brings your forearms in more.'],['bbcurl','You steady the weight yourself.']],bbcurl:[['hammer','Palms facing in brings your forearms in more.'],['curl','The machine keeps your elbows still.']],hammer:[['curl','Palms up puts more of the work on your biceps.']],tri:[['triext','Your arms go overhead, which stretches the back of your arms more.']],triext:[['tri','Your elbows stay at your sides, which is easier on your shoulders.']],
+curl:[['bayes','Your arm starts behind you, which stretches your biceps more.'],['hammer','Palms facing in brings your forearms in more.'],['bbcurl','You steady the weight yourself.']],bbcurl:[['hammer','Palms facing in brings your forearms in more.'],['curl','The machine keeps your elbows still.']],hammer:[['curl','Palms up puts more of the work on your biceps.']],tri:[['triext','Your arms go overhead, which stretches the back of your arms more.']],triext:[['tri','Your elbows stay at your sides, which is easier on your shoulders.']],
 roman:[['backext','You sit and push against a weight you can adjust.']],backext:[['roman','It works your lower back together with your glutes.']]};
 const power=(m,e)=>{const x=sum(e.r)/3;return m.id==='pullup'?x*3-wt(e):wt(e)*(1+x/30)};
 const due=(k,L)=>{let best=null;const now=items(k);for(const {id,o} of now){const m=by[id];if(!lift(m)||L[id]?.s.some(Boolean)||S.keep[id]&&ago(S.keep[id])<28)continue;
@@ -306,41 +358,43 @@ const dueBox=(d,k)=>`<div class="note"><strong>Time for a change?</strong><p>${d
 const askBox=()=>Object.keys(S.log).some(d=>ago(d)>0&&did(d))?'':`<div class="note"><strong>First workout: what did you train yesterday?</strong><p>The app can't see workouts from before you started, so this helps it pick the best one for today.</p><div class="chips">${Object.keys(YEST).map(a=>`<button class="b" id="y-${a}" data-y="${a}" aria-pressed="${S.first?.d===today()&&S.first.a===a}">${YEST[a]}</button>`).join('')}</div></div>`;
 const plusBox=k=>{if(!canPlus(k))return'';const on=plused(),y=Object.keys(S.log).some(d=>ago(d)===1&&done(d).some(([i])=>['pull','row','face'].includes(by[i].g)||i==='backext'));
  return`<div class="note"><button class="b" id="plus" data-plus="1"><strong>${on?'Take the back exercises out':'Add back to this workout'}</strong></button><p>${on?'Back exercises are added below, for this day only.':'Adds 2 pulling exercises and the back extension machine, for this day only.'}${y&&sel===wd()?' You worked your back yesterday, so it may still need rest.':''}</p></div>`};
-const last=id=>{for(const d of Object.keys(S.log).sort().reverse())if(d!==today()&&S.log[d][id]?.w)return S.log[d][id].w;return''};
+const last=id=>{for(const d of Object.keys(S.log).sort().reverse())if(d<logDay()&&S.log[d][id]?.w)return S.log[d][id].w;return''};
 // Demo pictures in img/<id>.webp; 1 = moves, 0 = still
-const V={legpress:1,smith:1,rack:1,bbrdl:1,bbbench:1,bbrow:1,bbcurl:1,abduct:1,adduct:1,legcurl:1,legext:1,goblet:1,rdl:1,chest:1,pec:1,shoulder:1,lat:1,row:1,cablerow:1,curl:1,tri:1,roman:1,bike:1,plank:0,tread:0};
+const V={thrust:1,facepull:1,hammer:1,triext:1,backext:1,decline:1,inout:1,legpress:1,smith:1,rack:1,bbrdl:1,bbbench:1,bbrow:1,bbcurl:1,abduct:1,adduct:1,legcurl:1,legext:1,goblet:1,rdl:1,chest:1,pec:1,shoulder:1,lat:1,row:1,cablerow:1,curl:1,tri:1,roman:1,bike:1,plank:0,tread:0};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pic=id=>`<img loading="lazy" src="img/${id}.webp" alt="${V[id]?'Moving demo':'Picture'} of ${by[id].n}">`;
 const demo=m=>!(m.id in V)?'':`<div class="demo">${calm&&V[m.id]?`<button class="b" data-demo="${m.id}">Play demo</button>`:pic(m.id)}</div>${m.id==='lat'?'<p class="muted">The demo uses two handles. A straight bar works the same way.</p>':''}`;
+// The X in the corner takes an exercise out of every workout; the message that follows lets her undo it
+const nope=(m,p)=>`<button class="x" id="${p}-${m.id}" data-no="${m.id}" aria-label="Don't offer ${low(m.n)} again" title="Don't offer this again"><span aria-hidden="true">&times;</span></button>`;
 const see=(m,x)=>`<summary>${m.id in V?(V[m.id]?'Watch demo':'See picture'):m.id in MAT?'How to do it':'How to use it'}${m.id in V?x:x.replace(' and steps','')}</summary>${demo(m)}`;
-const tipFor=id=>{const m=by[id];if(!lift(m))return'';const now=S.log[today()]?.[id];
+const tipFor=id=>{const m=by[id];if(!lift(m))return'';const now=S.log[logDay()]?.[id];
  if(whole(now))return now.w?'<strong>Next time:</strong> '+(moved(now)?shift(m,now):judge(m,now)):'Add your weight and the app will tell you what to do next time.';
- const days=Object.keys(S.log).filter(d=>ago(d)>0).sort((a,b)=>ago(a)-ago(b)),d=days.find(d=>S.log[d][id]?.w&&S.log[d][id].s.some(Boolean)),lastDay=days.find(did);
+ const days=Object.keys(S.log).filter(d=>d<logDay()).sort((a,b)=>ago(a)-ago(b)),d=days.find(d=>S.log[d][id]?.w&&S.log[d][id].s.some(Boolean)),lastDay=days.find(did);
  if(!d)return m.id==='pullup'?'First time: start with plenty of help and enter how much.':'First time: start light, with a weight you could lift a couple more times than asked.';
  const e=S.log[d][id],was=`Last time: ${amt(m,e.w)}${e.r?.some(Boolean)?' for '+e.r.filter(Boolean).join(', ')+' reps':''}. `;
- if(ago(d)>=14||ago(lastDay)>=7)return was+`It has been a while, so ${step(m,0)} to ease back in.`;
+ const off=ago(logDay());if(ago(d)-off>=14||ago(lastDay)-off>=7)return was+`It has been a while, so ${step(m,0)} to ease back in.`;
  if(!whole(e))return was+(e.r?.some(Boolean)?'Stay there and finish all 3 sets.':'Log your reps today to get a suggestion.');
  return was+'<strong>Today:</strong> '+(moved(e)?shift(m,e):judge(m,e))};
 const face=(m,e,j)=>e.s[j]?(lift(m)&&e.r?.[j]||'✓'):j+1;
 const say=(m,e,j)=>`${m.n}, set ${j+1}`+(e.s[j]?`, done${lift(m)&&e.r?.[j]?', '+e.r[j]+' reps':''}`:'');
 const how=m=>`<ol>${m.s.map(s=>`<li>${s}</li>`).join('')}</ol>`;
-const sets=m=>m.a==='Cardio'?1:3,dose=m=>m.a==='Cardio'?'10 to 20 minutes, easy to moderate':m.id in MAT?MAT[m.id]:`3 sets of ${low3(m)} to ${top(m)} reps, rest ${mins(rg(m)[2])}`;
+const sets=m=>m.a==='Cardio'?1:3,dose=m=>m.a==='Cardio'?'10 to 20 minutes, easy to moderate':m.id in MAT?MAT[m.id]:`3 sets of ${low3(m)} to ${top(m)} reps${m.id==='bayes'?' on each arm':''}, rest ${mins(rg(m)[2])}`;
 function bar(){const n=D.filter((_,i)=>did(dateOf(i))).length,t=goal();
- $('count').textContent=n>t?`${n} workouts this week, goal ${t}`:`${n} of ${t} workouts this week`;
+ $('count').textContent=noSave?NOSAVE:n>t?`${n} workouts this week, goal ${t}`:`${n} of ${t} workouts this week`;
  $('bar').innerHTML=D.map((d,i)=>{const w=W[kind(i)],ok=did(dateOf(i));return `<button class="day" id="d${i}" data-d="${i}" aria-pressed="${sel===i}" aria-label="${DL[i]}${i===wd()?', today':''}: ${w.n}${ok?', done':''}"><span class="slot"><span class="pl" style="height:${w.h}px;background:${w.c}">${ok?'✓':''}</span></span><span class="n">${d}</span></button>`}).join('')}
 function cardioBox(k,L){const c=cars(k),tot=sum(c.map(x=>x.min)),free=aero.filter(x=>has(x)&&!c.some(e=>e.id===x));
  return`<section style="margin-top:24px"><h2>${k==='cardio'?'Your machines':'Cardio to finish'}</h2>${c.length?`<p>${tot} minutes in total${c.length>1?', split over '+c.length+' machines':''}. Pick a total, or change the minutes on each machine.</p><div class="chips">${[15,30,45,60].map(n=>`<button class="b" id="ct-${n}" data-ct="${n}" aria-pressed="${tot===n}">${n} min</button>`).join('')}</div>`:'<p>No cardio in this workout. Add some if you want it.</p>'}
- ${c.map(({id,min})=>{const m=by[id],e=L[id]||{s:[]};return`<article class="ex"><h3>${m.n}</h3><div class="muted">${m.m}. Easy to moderate</div><div class="sets"><button class="set" id="s-${id}-0" data-set="${id}" data-j="0" aria-pressed="${!!e.s[0]}" aria-label="${m.n}, ${min} minutes${e.s[0]?', done':''}">${face(m,e,0)}</button><label class="w">Minutes<input id="cm-${id}" data-cm="${id}" inputmode="numeric" maxlength="3" value="${min}"></label><button class="b" id="cd-${id}" data-cdel="${id}">Take out</button></div><details>${see(m,' and steps, or swap')}<p>${G.cardio}</p>${how(m)}<label class="muted" for="cs-${id}">Swap for</label><select id="cs-${id}" data-cs="${id}">${aero.filter(x=>x===id||free.includes(x)).map(x=>`<option value="${x}"${x===id?' selected':''}>${by[x].n}</option>`).join('')}</select><button class="b no" id="n-${id}" data-no="${id}">Don't offer this again</button></details></article>`}).join('')}
+ ${c.map(({id,min})=>{const m=by[id],e=L[id]||{s:[]};return`<article class="ex"><h3>${m.n}</h3>${nope(m,"n")}<div class="muted">${m.m}. Easy to moderate</div><div class="sets"><button class="set" id="s-${id}-0" data-set="${id}" data-j="0" aria-pressed="${!!e.s[0]}" aria-label="${m.n}, ${min} minutes${e.s[0]?', done':''}">${face(m,e,0)}</button><label class="w">Minutes<input id="cm-${id}" data-cm="${id}" inputmode="numeric" maxlength="3" value="${min}"></label><button class="b" id="cd-${id}" data-cdel="${id}">Take out</button></div><details>${see(m,' and steps, or swap')}<p>${G.cardio}</p>${how(m)}<label class="muted" for="cs-${id}">Swap for</label><select id="cs-${id}" data-cs="${id}">${aero.filter(x=>x===id||free.includes(x)).map(x=>`<option value="${x}"${x===id?' selected':''}>${by[x].n}</option>`).join('')}</select></details></article>`}).join('')}
  ${free.length?`<label class="muted" for="cadd">${c.length?'Add another machine and split the time':'Add a cardio machine'}</label><select id="cadd"><option value="">Choose a machine</option>${free.map(x=>`<option value="${x}">${by[x].n}</option>`).join('')}</select>`:''}<p class="muted">The app remembers this for every "${W[k].n}" workout.</p></section>`}
-function work(){const k=kind(sel),chg=sel===wd()?due(k,S.log[today()]||{}):null,w=W[k],L=S.log[today()]||{},now=sel===wd(),g=suggest();
- const tip=now?`<div class="note"><strong>${k==='rest'?'Feel like working out anyway?':k===g.k?'Picked for today':'Your choice for today'}</strong><p>${k===g.k||k==='rest'?g.why:'The app suggested '+low(W[g.k].n)+'. '+g.why}</p>${k!==g.k?`<button class="b" id="usepick" data-pick="${g.k}">Do ${low(W[g.k].n)}</button>`:''}<label class="muted" for="pick" style="display:block;margin-top:8px">Or choose today's workout</label><select id="pick">${Object.keys(W).map(x=>`<option value="${x}"${x===k?' selected':''}>${W[x].n}</option>`).join('')}</select></div>`:'<p class="muted">This is the plan. It adjusts on the day to what you have done.</p>';
- $('v-today').innerHTML=`<p class="muted">${DL[sel]}${sel===wd()?', today':''}${S.aim?'. Goal: '+low(AIM[S.aim].n):''}</p>${S.aim?'':'<div class="note"><strong>What is your goal?</strong><p>Your sets, reps and rests change to match. You can switch any time in My week.</p>'+aims('w')+'</div>'}${now?askBox():''}<h2>${w.n}</h2>${tip}`+(k==='rest'?`<p>Muscles get stronger while they recover. A walk or some gentle stretching is plenty.</p><button class="b" data-go="plan">Change my week</button>`:
- `<p>${k==='cardio'?'Start easy for the first 5 minutes, and slow down for the last few. Tap the circle when you finish a machine.':`Warm up with 5 minutes of easy cardio. ${AR[k].length&&k!=='arms'?'Then go top to bottom: big lifts first while you are fresh, and any longer cardio last. ':''}Tap a set once if you got every rep. Tap again for each rep you missed. The rest timer starts by itself.`}</p><details><summary>Why this workout</summary><p>${w.y}</p></details>${sel!==wd()?'<p class="muted">Sets you tick here are logged for today.</p>':''}${plusBox(k)}<div class="list">`+items(k).filter(x=>by[x.id].a!=='Cardio').map(({id,o})=>{const m=by[id],e=L[id]||{s:[],w:''},p=last(id),c=!lift(m);
- const alts=M.filter(x=>has(x.id)&&(x.g===m.g||x.a===m.a));
- return `<article class="ex"><h3>${m.n}</h3><div class="muted">${m.m}. ${dose(m)}</div>${chg?.id===id?dueBox(chg,k):''}${o==='backext'&&id===o?'<p><strong>Optional.</strong> Skip it if your lower back feels tired.</p>':''}<div class="sets">${Array.from({length:sets(m)},(_,j)=>`<button class="set" id="s-${id}-${j}" data-set="${id}" data-j="${j}" aria-pressed="${!!e.s[j]}" aria-label="${say(m,e,j)}">${face(m,e,j)}</button>`).join('')}${c?'':`<label class="w">Weight (lb)<input id="w-${id}" data-w="${id}" inputmode="decimal" maxlength="6" value="${e.w}" placeholder="${p?'Last '+p:''}"></label>`}<button class="b" id="c-${id}" data-clear="${id}"${e.s.some(Boolean)?'':' hidden'}>Clear</button></div>${lift(m)?`<p class="tip" id="t-${id}">${tipFor(id)}</p>`:''}<details>${see(m,' and steps, or swap')}<p>${G[m.g]}</p>${how(m)}<label class="muted" for="x-${id}">Swap for</label><select id="x-${id}" data-swap="${k+':'+o}">${alts.map(x=>`<option value="${x.id}"${x.id===id?' selected':''}>${x.n}</option>`).join('')}</select>${lift(m)&&!S.steady?`<button class="b" style="margin-top:10px" id="hd-${id}" data-hold="${id}">${S.stay.includes(id)?'Suggest heavier weights again':'Stay at the same weight'}</button>`:''}</details><button class="b no" id="n-${id}" data-no="${id}">Don't offer this again</button></article>`}).join('')+'</div>'+cardioBox(k,L)+'<button class="b fin" id="fin" data-go="progress"'+(did(today())?'':' hidden')+'>Finish: see what you did</button>')}
+function work(){const k=kind(sel),chg=sel===wd()?due(k,S.log[today()]||{}):null,w=W[k],L=S.log[logDay()]||{},now=sel===wd(),g=suggest(),here=full(k).map(e=>e.id);shown={d:dateOf(sel),k};
+ const tip=now?`<div class="note"><strong>${k==='rest'?'Feel like working out anyway?':k===g.k?'Picked for today':'Your choice for today'}</strong><p>${k===g.k||k==='rest'?g.why:'The app suggested '+low(W[g.k].n)+'. '+g.why}</p>${k!==g.k?`<button class="b" id="usepick" data-pick="${g.k}">Do ${low(W[g.k].n)}</button>`:''}<label class="muted" for="pick" style="display:block;margin-top:8px">Or choose today's workout</label><select id="pick">${Object.keys(W).map(x=>`<option value="${x}"${x===k?' selected':''}>${W[x].n}</option>`).join('')}</select></div>`:sel<wd()?`<div class="note"><label for="waspick"><strong>Which workout did you do?</strong></label><select id="waspick">${Object.keys(W).map(x=>`<option value="${x}"${x===k?' selected':''}>${W[x].n}</option>`).join('')}</select></div>`:k!==S.week[sel]?`<p class="muted">Changed from ${low(W[S.week[sel]].n)} to fit what you've done.</p>`:'<p class="muted">This is the plan. It adjusts as you log workouts.</p>';
+ $('v-today').innerHTML=`<p class="muted">${dayName()}${sel===wd()?', today':sel<0?', last week':''}${S.aim?'. Goal: '+low(AIM[S.aim].n):''}</p>${S.aim?'':'<div class="note"><strong>What is your goal?</strong><p>Your sets, reps and rests change to match. You can switch any time in My week.</p>'+aims('w')+'</div>'}${now&&!wd()?`<button class="b" id="lastsun" style="margin-bottom:12px">Add a workout for Sunday</button>`:''}${now?askBox():''}<h2>${w.n}</h2>${tip}`+(k==='rest'?`<p>Muscles get stronger while they recover. A walk or some gentle stretching is plenty.</p><button class="b" data-go="plan">Change my week</button>`:
+ `<p>${k==='cardio'?'Start easy for the first 5 minutes, and slow down for the last few. Tap the circle when you finish a machine.':`Warm up with 5 minutes of easy cardio. ${AR[k].length&&k!=='arms'?'Then go top to bottom: big lifts first while you are fresh, and any longer cardio last. ':''}Tap a set once if you got every rep. Tap again for each rep you missed. The rest timer starts by itself.`}</p><details><summary>Why this workout</summary><p>${w.y}</p></details>${sel!==wd()?`<p class="muted">What you enter here is saved for ${sel<wd()?dayName():'today'}.</p>`:''}${plusBox(k)}${catchBox(k)}<div class="list">`+items(k).filter(x=>by[x.id].a!=='Cardio').map(({id,o,from,own,src,left})=>{const m=by[id],e=L[id]||{s:[],w:''},p=last(id),c=!lift(m);
+ const alts=M.filter(x=>x.id===id||has(x.id)&&(x.g===m.g||x.a===m.a)&&!here.includes(x.id));
+ return `<article class="ex"><h3>${m.n}</h3>${nope(m,"n")}<div class="muted">${m.m}. ${dose(m)}</div>${own?`<p><strong>You added this${own==='all'?', every time':', just this day'}</strong></p>`:''}${from?`<p><strong>From ${dayOf(from)}</strong></p>`:''}${chg?.id===id?dueBox(chg,k):''}${o==='backext'&&id===o?'<p><strong>Optional.</strong> Skip it if your lower back feels tired.</p>':''}<div class="sets">${Array.from({length:sets(m)},(_,j)=>`<button class="set" id="s-${id}-${j}" data-set="${id}" data-j="${j}" aria-pressed="${!!e.s[j]}" aria-label="${say(m,e,j)}">${face(m,e,j)}</button>`).join('')}${c?'':`<label class="w">Weight (lb)<input id="w-${id}" data-w="${id}" inputmode="decimal" maxlength="6" value="${e.w}" placeholder="${p?'Last '+p:''}"></label>`}<button class="b" id="c-${id}" data-clear="${id}"${e.s.some(Boolean)?'':' hidden'}>Clear</button></div>${lift(m)?`<p class="tip" id="t-${id}">${tipFor(id)}</p>`:''}<details>${see(m,left?' and steps':' and steps, or swap')}<p>${G[m.g]}</p>${how(m)}${left?'':`<label class="muted" for="x-${id}">Swap for</label><select id="x-${id}" data-swap="${k+':'+o}">${alts.map(x=>`<option value="${x.id}"${x.id===id?' selected':''}>${x.n}</option>`).join('')}</select>`}${lift(m)&&!S.steady?`<button class="b" style="margin-top:10px" id="hd-${id}" data-hold="${id}">${S.stay.includes(id)?'Suggest heavier weights again':'Stay at the same weight'}</button>`:''}</details>${own?`<button class="b no" id="xo-${id}" data-xout="${src}" data-own="${own}">Take out</button>`:''}${now&&own!=='day'?`<button class="b no"${own?' style="margin-left:8px"':''} id="sk-${id}" data-later="${id}"${e.s.some(Boolean)?' hidden':''}>Skip today</button>`:''}</article>`}).join('')+'</div>'+skipBox(k)+addBox(k)+cardioBox(k,L)+'<button class="b fin" id="fin" data-go="progress"'+(did(logDay())?'':' hidden')+'>Finish: see what you did</button>')}
 function mach(){const q=$('q').value.trim().toLowerCase(),r=M.filter(m=>(area==='All'||m.a===area)&&(m.n+' '+m.m).toLowerCase().includes(q));
  $('areas').innerHTML=['All','Legs','Upper body','Core','Cardio'].map(a=>`<button class="b" id="a-${a[0]+a.length}" data-a="${a}" aria-pressed="${a===area}">${a}</button>`).join('');
- $('mlist').innerHTML=r.map(m=>`<article class="ex ${has(m.id)?'':'off'}"><h3>${m.n}</h3><div class="muted">${m.m}. ${['Check your gym','Listed in gym guides','Reported by a visitor'][m.l]}</div><details>${see(m,' and steps')}<p>${G[m.g]}</p>${how(m)}</details>${S.no.includes(m.id)?`<p class="muted">You removed this one.</p><button class="b" id="n2-${m.id}" data-yes="${m.id}">Offer it again</button>`:`<div class="chips"><button class="b" id="h-${m.id}" data-has="${m.id}">${has(m.id)?"My gym doesn't have this":'Add it back'}</button>${has(m.id)?`<button class="b" id="n2-${m.id}" data-no="${m.id}">Don't offer this again</button>`:''}</div>`}</article>`).join('')||'<p>No machine matches that search.</p>'}
+ $('mlist').innerHTML=r.map(m=>`<article class="ex ${has(m.id)?'':'off'}"><h3>${m.n}</h3>${has(m.id)?nope(m,'n2'):''}<div class="muted">${m.m}</div><details>${see(m,' and steps')}<p>${G[m.g]}</p>${how(m)}</details>${S.no.includes(m.id)?`<p class="muted">You removed this one.</p><button class="b" id="n2-${m.id}" data-yes="${m.id}">Offer it again</button>`:has(m.id)?'':`<div class="chips"><button class="b" id="h-${m.id}" data-has="${m.id}">Add it back</button></div>`}</article>`).join('')||'<p>No machine matches that search.</p>'}
 function plan(){$('steady').innerHTML=[['up','Help me go heavier','Tells you when you are ready for more weight.'],['same','Keep my weights the same','Never tells you to go heavier.']].map(([v,n,d])=>`<button class="b" id="st-${v}" data-st="${v}" aria-pressed="${S.steady===(v==='same')}"><strong>${n}</strong><span>${d}</span></button>`).join('');$('aims').innerHTML=aims('p');$('presets').innerHTML=Object.keys(P).map(p=>`<button class="b" id="p-${p[0]}" data-p="${p}" aria-pressed="${parseInt(p)===goal()}">${p}</button>`).join('');
  $('days').innerHTML=D.map((d,i)=>`<button class="b" id="on${i}" data-on="${i}" aria-pressed="${S.week[i]!=='rest'}" aria-label="${DL[i]}">${d}</button>`).join('');
  const on=daysOn();$('daymsg').textContent=on.length?`${many(on.length,'day')}: ${on.map(i=>DL[i]).join(', ')}.`+(on.length===7?' Try to keep one day off to recover.':''):'No days picked yet.';
@@ -354,13 +408,13 @@ const best=(id,d)=>{const e=S.log[d][id],w=wt(e);if(!w||!lift(by[id]))return'';
  const ws=old.map(wt);if(id==='pullup'?w<Math.min(...ws):w>Math.max(...ws))return id==='pullup'?'Least help yet':'Heaviest yet';
  const same=old.filter(o=>wt(o)===w&&o.r?.some(Boolean));return same.length&&sum(e.r||[])>Math.max(...same.map(o=>sum(o.r)))?'Most reps at this weight':''};
 const num=x=>Math.round(x).toLocaleString(),many=(n,w)=>`${num(n)} ${w}${n===1?'':'s'}`;
-function prog(){const days=Object.keys(S.log).filter(d=>ago(d)>=0&&did(d)).sort().reverse(),d=days[0];
+function prog(){const days=Object.keys(S.log).filter(d=>ago(d)>=0&&did(d)).sort().reverse(),d=sel<wd()&&did(dateOf(sel))?dateOf(sel):days[0];
  if(!d){$('v-progress').innerHTML='<h2>Your progress</h2><p>Finish a set and your results show up here: what you did, new bests, and how each week compares.</p><button class="b" data-go="today">Go to today\'s workout</button>';return}
  const T=tot([d]),bs=done(d).filter(([id])=>best(id,d)).length,name=new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
  const box=(n,l)=>`<div><b>${n}</b>${l}</div>`;
  const wk=n=>tot(D.map((_,i)=>dateOf(i-7*n))),now=wk(0),g=goal(),old=days[days.length-1],back=Math.min(5,Math.ceil((ago(old)-wd())/7)),weeks=Array.from({length:Math.max(0,back)+1},(_,n)=>wk(n)),mx=Math.max(g,1,...weeks.map(w=>w.days));
  const up=M.filter(lift).map(m=>{const ds=days.filter(x=>S.log[x][m.id]&&wt(S.log[x][m.id])&&S.log[x][m.id].s.some(Boolean));if(ds.length<2)return;const a=wt(S.log[ds[ds.length-1]][m.id]),b=wt(S.log[ds[0]][m.id]);return(m.id==='pullup'?b<a:b>a)?{m,a,b}:0}).filter(Boolean);
- $('v-progress').innerHTML=`<h2>${d===today()?'Nice work today':'Your last workout'}</h2><p class="muted">${name}</p>
+ $('v-progress').innerHTML=`<h2>${d===today()?'Nice work today':d===days[0]?'Your last workout':'Your workout'}</h2><p class="muted">${name}</p>
  <div class="nums">${box(T.ex,T.ex===1?'exercise':'exercises')}${box(T.sets,T.sets===1?'set':'sets')}${box(num(T.reps),'reps')}${box(num(T.lb),'lb lifted in total')}${T.min?box(num(T.min),'cardio minutes'):''}</div>
  ${bs?`<p class="tip"><strong>${many(bs,'new best')}!</strong> Marked below.</p>`:''}
  <ul class="did">${done(d).map(([id,e])=>{const m=by[id],b=best(id,d);return`<li><strong>${m.n}</strong><span>${lift(m)?(wt(e)?amt(m,e.w)+(e.r?.some(Boolean)?' for ':''):'')+(e.r?.some(Boolean)?e.r.filter(Boolean).join(', ')+' reps':wt(e)?'':'Done'):m.a==='Cardio'?(e.m?many(e.m,'minute'):'Done'):many(e.s.filter(Boolean).length,id==='plank'?'hold':'set')}</span>${b?`<em>${b}</em>`:''}</li>`}).join('')}</ul>
@@ -376,10 +430,12 @@ function draw(){const f=document.activeElement?.id;bar();work();mach();plan();ne
  for(const v of['today','progress','machines','plan'])$('v-'+v).hidden=v!==view;
  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  if(f)$(f)?.focus({preventScroll:true})}
-const entry=id=>{const d=S.log[today()]??={};return d[id]??={s:[],r:[],w:''}};
+// A weight as typed: a comma counts as the decimal point, and only one is kept
+const dec=v=>{v=v.replace(/,/g,'.').replace(/[^\d.]/g,'');const i=v.indexOf('.')+1;return i?v.slice(0,i)+v.slice(i).replace(/\./g,''):v};
+const entry=id=>{const d=S.log[logDay()]??={};return d[id]??={s:[],r:[],w:''}};
 // Refresh one exercise in place, so open demos stay open
-const paint=id=>{if($('fin'))$('fin').hidden=!did(today());const m=by[id],e=entry(id);for(let j=0;j<sets(m);j++){const b=$(`s-${id}-${j}`);if(!b)continue;b.textContent=face(m,e,j);b.setAttribute('aria-pressed',!!e.s[j]);b.setAttribute('aria-label',say(m,e,j))}
- if($('c-'+id))$('c-'+id).hidden=!e.s.some(Boolean);if($('t-'+id))$('t-'+id).innerHTML=tipFor(id)};
+const paint=id=>{if($('fin'))$('fin').hidden=!did(logDay());const m=by[id],e=entry(id);for(let j=0;j<sets(m);j++){const b=$(`s-${id}-${j}`);if(!b)continue;b.textContent=face(m,e,j);b.setAttribute('aria-pressed',!!e.s[j]);b.setAttribute('aria-label',say(m,e,j))}
+ if($('c-'+id))$('c-'+id).hidden=!e.s.some(Boolean);if($('sk-'+id))$('sk-'+id).hidden=e.s.some(Boolean);if($('t-'+id))$('t-'+id).innerHTML=tipFor(id)};
 let end=0,tick=0;
 const clock=()=>{const s=Math.ceil((end-Date.now())/1000);if(s<=0){stop();return}$('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const stop=()=>{clearInterval(tick);$('rest').hidden=true};
@@ -387,29 +443,36 @@ const start=s=>{end=Date.now()+s*1000;clearInterval(tick);tick=setInterval(clock
 // Remove an exercise for good, say what replaces it, and allow undo
 let goneId=null,goneT=0;
 const hide=()=>{clearTimeout(goneT);$('gone').hidden=true;goneId=null};
-const drop=id=>{const k=kind(sel),was=items(k).findIndex(e=>e.id===id),slot=was<0?-1:items(k)[was].i;
+const drop=id=>{const k=kind(sel),was=items(k).findIndex(e=>e.id===id),slot=was<0||items(k)[was].from||items(k)[was].own?-1:items(k)[was].i;
  S.no=[...S.no.filter(x=>x!==id),id];save();draw();
  const now=slot<0?null:items(k).find(e=>e.i===slot);
- $('gonetext').textContent=`${by[id].n} removed.`+(slot<0?'':now?` Now offering ${low(by[now.id].n)}.`:' No similar one is left, so this workout is shorter.');
+ $('gonetext').textContent=`${by[id].n} won't be offered again.`+(slot<0?'':now?` Now offering ${low(by[now.id].n)}.`:' No similar one is left, so this workout is shorter.');
  goneId=id;$('gone').hidden=false;clearTimeout(goneT);goneT=setTimeout(hide,12000)};
 const back=id=>{S.no=S.no.filter(x=>x!==id);save();hide();draw()};
 const go=v=>{view=v;draw();scrollTo(0,0)};
-document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const t=b.dataset;
- if(t.v)go(t.v);else if(t.go)go(t.go);
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;roll();const t=b.dataset;
+ if(t.v)go(t.v);else if(t.go){if(t.go==='today')sel=wd();go(t.go)}
  else if(t.aim){S.aim=t.aim;save();draw()}
  else if(t.no)drop(t.no);else if(t.yes)back(t.yes);else if(b.id==='undo'){if(goneId)back(goneId)}
  else if(t.demo)b.parentElement.innerHTML=pic(t.demo);
  else if(t.pick){S.pick={d:today(),k:t.pick};save();draw()}
  else if(t.d){sel=+t.d;view='today';draw()}
- else if(t.set){const id=t.set,m=by[id],e=entry(id),j=+t.j,n=sets(m),fresh1=!e.s[j];e.r=Array.from({length:n},(_,i)=>e.r?.[i]||0);
+ else if(t.set){const early1=early(),id=t.set,m=by[id],e=entry(id),j=+t.j,n=sets(m),fresh1=!e.s[j];e.r=Array.from({length:n},(_,i)=>e.r?.[i]||0);
   if(lift(m)){e.r[j]=fresh1||!e.r[j]?top(m):e.r[j]-1;e.s[j]=e.r[j]>0}else{e.s[j]=!e.s[j];if(m.a==='Cardio')e.m=cars(kind(sel)).find(c=>c.id===id)?.min||15}
-  e.s=Array.from({length:n},(_,i)=>!!e.s[i]);e.g=S.aim;save();bar();paint(id);if(fresh1&&j<n-1)start(lift(m)?rg(m)[2]:90)}
+  e.s=Array.from({length:n},(_,i)=>!!e.s[i]);e.g=S.aim;const T=base(kind(sel)).map(x=>x.id);if(T.length&&(sel<=wd()||!S.todo[today()]))S.todo[logDay()]=T;if(sel<=wd())S.was[logDay()]=kind(sel);if(sel===wd()||sel===wd()-1&&(over||late()))S.at={d:logDay(),t:Date.now()};save();bar();paint(id);if(fresh1&&j<n-1&&(sel>=wd()||late()))start(lift(m)?rg(m)[2]:90);if(early1)draw()}
  else if(t.clear){const e=entry(t.clear);e.s=[];e.r=[];save();bar();paint(t.clear);stop()}
  else if(t.ct)setCar(kind(sel),share(cars(kind(sel)).map(c=>c.id),+t.ct));
- else if(t.cdel){const c=cars(kind(sel)),n=c.filter(x=>x.id!==t.cdel);setCar(kind(sel),n.length?share(n.map(x=>x.id),sum(c.map(x=>x.min))):[])}
+ else if(t.cdel){const c=cars(kind(sel)),n=c.filter(x=>x.id!==t.cdel);if(sel<=wd()&&S.log[logDay()])delete S.log[logDay()][t.cdel];setCar(kind(sel),n.length?share(n.map(x=>x.id),sum(c.map(x=>x.min))):[])}
  else if(t.st){S.steady=t.st==='same';save();draw()}
  else if(t.hold){S.stay=S.stay.includes(t.hold)?S.stay.filter(x=>x!==t.hold):[...S.stay,t.hold];save();draw()}
  else if(t.y){S.first={d:today(),a:t.y};S.pick=null;save();draw()}
+ else if(t.xadd){const id=$('xadd').value,k=kind(sel);if(!id){$('xmsg').textContent='Choose an exercise first.';return}
+  const all=t.xadd==='all',B=all?S.more:S.extra,key=all?k:dateOf(sel),tired=sel===wd()&&by[id].a!=='Core'&&Object.keys(S.log).some(x=>ago(x)===1&&done(x).some(([i])=>by[i].a===by[id].a));
+  delete S.swap[k+':+'+id];B[key]=[...(B[key]||[]).filter(x=>x!==id),id];save();draw();
+  $('xmsg').textContent=`${by[id].n} added${all?' to every "'+W[k].n+'" workout':''}.`+(tired?` You worked your ${low(by[id].a)} yesterday, so go light or save it for another day.`:'')}
+ else if(t.xout){const k=kind(sel),B=t.own==='all'?S.more:S.extra,key=t.own==='all'?k:dateOf(sel);B[key]=(B[key]||[]).filter(x=>x!==t.xout);delete S.swap[k+':+'+t.xout];save();draw()}
+ else if(t.later){S.skip[logDay()]=[...skipped(),t.later];save();draw()}
+ else if(t.put){S.skip[logDay()]=skipped().filter(x=>x!==t.put);save();draw()}
  else if(t.sw){S.swap[t.key]=t.sw;save();draw()}
  else if(t.kp){S.keep[t.kp]=today();save();draw()}
  else if(t.plus){const d=dateOf(sel);S.plus=plused()?S.plus.filter(x=>x!==d):[...S.plus,d];save();draw()}
@@ -418,14 +481,15 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if(t.on)flip(+t.on);
  else if(t.p){S.pick=null;S.week=[...P[t.p]];save();draw()}
  else if(b.id==='more'){end+=30000;clock()}else if(b.id==='skip')stop();
- else if(b.id==='copy'){const x=JSON.stringify(S);$('backup').value=x;navigator.clipboard.writeText(x).then(()=>$('msg').textContent='Copied. Paste it into Notes to keep it.',()=>$('msg').textContent='Select the text in the box and copy it.')}
+ else if(b.id==='lastsun'){sel=-1;draw();scrollTo(0,0)}
+ else if(b.id==='copy'){const x=JSON.stringify(S);$('backup').value=x;(navigator.clipboard?.writeText(x)??Promise.reject()).then(()=>$('msg').textContent='Copied. Paste it into Notes to keep it.',()=>$('msg').textContent='Select the text in the box and copy it.')}
  else if(b.id==='restore'){try{const o=JSON.parse($('backup').value);if(!obj(o)||!Array.isArray(o.week))throw 0;S=renew(o,clean(o));save();draw();$('msg').textContent='Restored.'}catch{$('msg').textContent='That text is not a backup from this app. Nothing changed.'}}});
-document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='q')mach();else if(t.dataset.w){const v=t.value.replace(/[^\d.]/g,'');if(v!==t.value)t.value=v;entry(t.dataset.w).w=v;save();paint(t.dataset.w)}});
-document.addEventListener('change',ev=>{const t=ev.target,ck=kind(sel);if(t.id==='cadd'){if(t.value){const c=cars(ck);setCar(ck,share([...c.map(x=>x.id),t.value],sum(c.map(x=>x.min))||15))}}
- else if(t.dataset.cs)setCar(ck,cars(ck).map(x=>[x.id===t.dataset.cs?t.value:x.id,x.min]));
+document.addEventListener('input',ev=>{roll();const t=ev.target;if(t.id==='q')mach();else if(t.dataset.w){const v=dec(t.value);if(v!==t.value)t.value=v;entry(t.dataset.w).w=v;save();paint(t.dataset.w)}});
+document.addEventListener('change',ev=>{roll();const t=ev.target,ck=kind(sel);if(t.id==='cadd'){if(t.value){const c=cars(ck);setCar(ck,share([...c.map(x=>x.id),t.value],sum(c.map(x=>x.min))||15))}}
+ else if(t.dataset.cs){const L=sel<=wd()&&S.log[logDay()],o=t.dataset.cs,c=cars(ck);if(L&&L[o]&&o!==t.value){L[t.value]=L[o];delete L[o]}setCar(ck,c.map(x=>[x.id===o?t.value:x.id,x.min]))}
  else if(t.dataset.cm)setCar(ck,cars(ck).map(x=>[x.id,x.id===t.dataset.cm?mm(t.value):x.min]));
- else if(t.dataset.swap){S.swap[t.dataset.swap]=t.value;save();draw()}else if(t.id==='pick'){S.pick={d:today(),k:t.value};save();draw()}else if(t.dataset.k){S.week[t.dataset.k]=t.value;save();draw()}});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen!==today()){seen=today();sel=wd();draw()}});
+ else if(t.dataset.swap){S.swap[t.dataset.swap]=t.value;save();draw()}else if(t.id==='waspick'){S.was[dateOf(sel)]=t.value;save();draw()}else if(t.id==='pick'){S.pick={d:today(),k:t.value};save();draw()}else if(t.dataset.k){S.week[t.dataset.k]=t.value;save();draw()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(seen!==today()||over&&!late())){seen=today();seenWeek=dateOf(0);over=late();sel=over?wd()-1:wd();draw()}});
 draw();
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({sel,view,area,q:$('q').value}));
