@@ -198,7 +198,7 @@ const moved=e=>(e.g||null)!==(S.aim||null);
 const shift=(m,e)=>held(m.id)&&top(m)<=(AIM[e.g]||BASE)[big(m)?'big':'small'][1]?`Your goal now calls for fewer reps. Stay at ${amt(m,e.w)}, as you chose.`:top(m)>(AIM[e.g]||BASE)[big(m)?'big':'small'][1]?`Your goal now calls for more reps, so ${step(m,0)}.`:`Your goal now calls for fewer, heavier reps. If your form is steady, ${step(m,1)}.`;
 const whole=e=>e&&e.s.filter(Boolean).length===3&&e.r?.length===3&&e.r.every(x=>x>0);
 const P={'1 day':['fullA','rest','rest','rest','rest','rest','rest'],'2 days':['fullA','rest','rest','fullB','rest','rest','rest'],'3 days':['legs','rest','push','rest','pull','rest','rest'],'4 days':['quads','push','rest','hams','pull','rest','rest'],'5 days':['push','quads','pull','hams','push','rest','rest'],'6 days':['push','quads','pull','hams','push','legs','rest']};
-const KEY='gymweek1',fresh=()=>({week:[...P['3 days']],off:[],swap:{},log:{},pick:null,no:[],aim:null,car:{},plus:[],keep:{},first:null,steady:false,stay:[],todo:{},skip:{},extra:{},more:{},was:{},at:null,v:4});
+const KEY='gymweek1',fresh=()=>({week:[...P['3 days']],off:[],swap:{},log:{},pick:null,no:[],aim:null,car:{},plus:[],keep:{},first:null,steady:false,stay:[],todo:{},skip:{},extra:{},more:{},was:{},set:{},at:null,v:4});
 const obj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 // First day: the app has no history, so she says what she trained yesterday
 const YEST={legs:'Legs',upper:'Upper body, back or arms',both:'Both',none:'Nothing'};
@@ -221,6 +221,7 @@ const clean=o=>{const s=fresh();if(!obj(o))return s;o=carry(o);
  if(obj(o.first)&&Object.hasOwn(YEST,o.first.a))s.first={d:String(o.first.d),a:o.first.a};
  for(const n of['todo','skip','extra'])if(obj(o[n]))for(const d of Object.keys(o[n]).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)&&Array.isArray(o[n][d])).sort().slice(-14))s[n][d]=o[n][d].filter(i=>Object.hasOwn(by,i));
  if(obj(o.was))for(const d of Object.keys(o.was).sort().slice(-21))if(/^\d{4}-\d\d-\d\d$/.test(d)&&Object.hasOwn(W,o.was[d]))s.was[d]=o.was[d];
+ if(obj(o.set))for(const d of Object.keys(o.set).sort().slice(-14))if(/^\d{4}-\d\d-\d\d$/.test(d)&&Object.hasOwn(W,o.set[d]))s.set[d]=o.set[d];
  if(obj(o.at)&&Number.isFinite(o.at.t))s.at={d:String(o.at.d),t:o.at.t};
  if(obj(o.more))for(const k in o.more)if(Object.hasOwn(W,k)&&k!=='rest'&&Array.isArray(o.more[k]))s.more[k]=[...new Set(o.more[k].filter(i=>Object.hasOwn(by,i)&&by[i].a!=='Cardio'))];
  if(Array.isArray(o.plus))s.plus=o.plus.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).slice(-30);
@@ -241,7 +242,12 @@ const ago=d=>Math.round((new Date(today()+'T12:00')-new Date(d+'T12:00'))/864e5)
 const goal=()=>S.week.filter(w=>w!=='rest').length;
 const AR={legs:['Legs'],quads:['Legs'],hams:['Legs'],arms:['Upper body'],back:['Upper body'],upper:['Upper body'],push:['Upper body'],pull:['Upper body'],fullA:['Legs','Upper body'],fullB:['Legs','Upper body'],cardio:[],rest:[]};
 // What to do today, from past days only, so it stays put while she ticks sets
-function suggest(i=wd(),L=S.log){
+// The app's pick for a day. If she chose the next day's workout herself, keep today off those muscles when there is another good option
+function suggest(i=wd(),L=S.log){const p=rested(i,L),n=S.set[dateOf(i+1)],clash=(a,b)=>[...HALF[a]].some(x=>HALF[b].includes(x));if(!n||!clash(p.k,n))return p;
+ const gap=x=>{const d=Object.keys(L).filter(d=>d<dateOf(i)&&Object.entries(L[d]).some(([id,e])=>half(by[id])===x&&e.s.some(Boolean))).sort().pop();return d?Math.round((new Date(dateOf(i)+'T12:00')-new Date(d+'T12:00'))/864e5):99};
+ const k=['push','pull','legs'].filter(k=>!clash(k,n)&&gap(HALF[k])>1).sort((a,b)=>gap(HALF[b])-gap(HALF[a]))[0];
+ return k?{k,why:`You chose ${low(W[n].n)} for the next day, so this works different muscles first.`}:p}
+function rested(i,L){
  const at=dateOf(i),ago=d=>Math.round((new Date(at+'T12:00')-new Date(d+'T12:00'))/864e5),did=d=>Object.values(L[d]||{}).some(e=>e.s.some(Boolean));
  const plan=S.week[i],H=Object.keys(L).filter(d=>ago(d)>0&&did(d)).sort((a,b)=>ago(a)-ago(b));
  if(!H.length){const a=S.first?.d===at?S.first.a:null,hits=x=>AR[plan].includes(x);
@@ -287,28 +293,28 @@ const daysOn=()=>D.map((_,i)=>i).filter(i=>S.week[i]!=='rest');
 const flip=i=>{const was=daysOn(),on=was.includes(i)?was.filter(x=>x!==i):[...was,i].sort((a,b)=>a-b);
  if(!on.length){$('daymsg').textContent='Keep at least one day.';return}
  const own=was.length&&fit(was).join()!==S.week.join(),w=fit(on);
- if(own)S.week[i]=on.includes(i)?w[i]:'rest';else S.week=w;
+ if(own){S.week[i]=on.includes(i)?w[i]:'rest';delete S.set[dateOf(i)]}else{S.week=w;S.set={}}
  S.pick=null;save();draw()};
 const picked=()=>S.pick?.d===today()?S.pick.k:null;
 // Which workout a past day held: the one she chose or logged there, else the closest match to what she did, else the plan
 const guess=(d,plan)=>{const ids=Object.keys(S.log[d]||{}).filter(i=>S.log[d][i].s.some(Boolean)),fit=k=>X(k).filter(o=>ids.includes(S.swap[k+':'+o]||o)).length;
  return Object.keys(W).filter(k=>k!=='rest').reduce((a,k)=>fit(k)>fit(a)||fit(k)===fit(a)&&a!==plan&&fit(k)&&X(k).length<X(a).length?k:a,plan)};
-const kind=i=>i<wd()?S.was[dateOf(i)]??(S.pick?.d===dateOf(i)?S.pick.k:null)??(did(dateOf(i))?guess(dateOf(i),S.week[(i+7)%7]):S.week[(i+7)%7]):i!==wd()?ahead()[i]:picked()??(did(today())?S.was[today()]??guess(today(),S.week[i]):S.week[i]==='rest'?'rest':suggest().k);
-// The rest of this week, picked from what she has logged so far and assuming each day before it gets done
+const kind=i=>i<wd()?S.was[dateOf(i)]??(S.pick?.d===dateOf(i)?S.pick.k:null)??(did(dateOf(i))?guess(dateOf(i),S.week[(i+7)%7]):S.week[(i+7)%7]):i!==wd()?ahead()[i]:picked()??(did(today())?S.was[today()]??guess(today(),S.week[i]):S.set[today()]??(S.week[i]==='rest'?'rest':suggest().k));
+// Workouts she sets herself stay put; other days are picked from what she has logged so far and assuming each day before it gets done
 const ahead=steady=>{const L={...S.log},w=[...S.week],t=wd(),fill=(i,k)=>{if(k!=='rest')L[dateOf(i)]=Object.fromEntries(X(k).map(id=>[id,{s:[true]}]))};
  if(steady||!did(today()))fill(t,kind(t));
- for(let i=t+1;i<7;i++)if(w[i]!=='rest'){w[i]=suggest(i,L).k;fill(i,w[i])}return w};
+ for(let i=t+1;i<7;i++){const own=S.set[dateOf(i)],k=w[i]==='rest'?'rest':suggest(i,L).k;if(i===sel)hint=own&&k!==own&&k!=='rest'?k:null;w[i]=own??k;fill(i,w[i])}return w};
 let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY))}catch{}renew(raw,S);
 let sel=wd(),area='All',view='today',seen=today();
 // Starting a later day's workout today makes it today's workout
-const early=()=>{if(sel<=wd()||did(today()))return false;const x=S.extra[dateOf(sel)];S.pick={d:today(),k:kind(sel)};if(x)S.extra[today()]=[...new Set([...(S.extra[today()]||[]),...x])];if(plused())S.plus=[...S.plus.filter(d=>d!==today()),today()];sel=wd();return true};
+const early=()=>{if(sel<=wd()||did(today()))return false;const x=S.extra[dateOf(sel)];S.pick={d:today(),k:kind(sel)};if(x)S.extra[today()]=[...new Set([...(S.extra[today()]||[]),...x])];if(plused())S.plus=[...S.plus.filter(d=>d!==today()),today()];delete S.set[dateOf(sel)];sel=wd();return true};
 // Entries are saved to the day she is looking at; a day still to come saves to today
 const logDay=()=>sel<wd()?dateOf(sel):today();
 // A workout that runs past midnight stays on the day it started
 const yday=()=>dateOf(wd()-1);
 const late=()=>S.at?.d===yday()&&Date.now()-S.at.t<108e5;
 const roll=()=>{if(seen===today())return;const wk=Math.round((new Date(dateOf(0)+'T12:00')-new Date(seenWeek+'T12:00'))/6048e5);seen=today();seenWeek=dateOf(0);sel-=7*wk;if(sel<-1)sel=wd();over=sel!==wd();if(over&&shown?.d===dateOf(sel)&&!S.was[shown.d])S.was[shown.d]=shown.k;const p=$('v-today').querySelector('p');if(p&&over)p.textContent=p.textContent.replace(', today','');bar()};
-let shown=null,over=late(),seenWeek=dateOf(0);if(over)sel=wd()-1;
+let shown=null,hint=null,over=late(),seenWeek=dateOf(0);if(over)sel=wd()-1;
 const dayName=()=>DL[(sel+7)%7];
 const has=id=>!S.off.includes(id)&&!S.no.includes(id);
 // Cardio for a workout: her own machines and minutes, or the default
@@ -400,7 +406,7 @@ function cardioBox(k,L){const c=cars(k),tot=sum(c.map(x=>x.min)),free=aero.filte
  ${c.map(({id,min})=>{const m=by[id],e=L[id]||{s:[]};return`<article class="ex"><h3>${m.n}</h3>${nope(m,"n")}<div class="muted">${m.m}. Easy to moderate</div><div class="sets"><button class="set" id="s-${id}-0" data-set="${id}" data-j="0" aria-pressed="${!!e.s[0]}" aria-label="${m.n}, ${min} minutes${e.s[0]?', done':''}">${face(m,e,0)}</button><label class="w">Minutes<input id="cm-${id}" data-cm="${id}" inputmode="numeric" maxlength="3" value="${min}"></label><button class="b" id="cd-${id}" data-cdel="${id}">Take out</button></div><details>${see(m,' and steps, or swap')}<p>${G.cardio}</p>${how(m)}<label class="muted" for="cs-${id}">Swap for</label><select id="cs-${id}" data-cs="${id}">${aero.filter(x=>x===id||free.includes(x)).map(x=>`<option value="${x}"${x===id?' selected':''}>${by[x].n}</option>`).join('')}</select></details></article>`}).join('')}
  ${free.length?`<label class="muted" for="cadd">${c.length?'Add another machine and split the time':'Add a cardio machine'}</label><select id="cadd"><option value="">Choose a machine</option>${free.map(x=>`<option value="${x}">${by[x].n}</option>`).join('')}</select>`:''}<p class="muted">The app remembers this for every "${W[k].n}" workout.</p></section>`}
 function work(){const k=kind(sel),chg=sel===wd()?due(k,S.log[today()]||{}):null,w=W[k],L=S.log[logDay()]||{},now=sel===wd(),g=suggest(),here=full(k).map(e=>e.id);shown={d:dateOf(sel),k};
- const tip=now?`<div class="note"><strong>${k==='rest'?'Feel like working out anyway?':k===g.k?'Picked for today':'Your choice for today'}</strong><p>${k===g.k||k==='rest'?g.why:'The app suggested '+low(W[g.k].n)+'. '+g.why}</p>${k!==g.k?`<button class="b" id="usepick" data-pick="${g.k}">Do ${low(W[g.k].n)}</button>`:''}<label class="muted" for="pick" style="display:block;margin-top:8px">Or choose today's workout</label><select id="pick">${Object.keys(W).map(x=>`<option value="${x}"${x===k?' selected':''}>${W[x].n}</option>`).join('')}</select></div>`:sel<wd()?`<div class="note"><label for="waspick"><strong>Which workout did you do?</strong></label><select id="waspick">${Object.keys(W).map(x=>`<option value="${x}"${x===k?' selected':''}>${W[x].n}</option>`).join('')}</select></div>`:k!==S.week[sel]?`<p class="muted">Changed from ${low(W[S.week[sel]].n)} to fit what you've done.</p>`:'<p class="muted">This is the plan. It adjusts as you log workouts.</p>';
+ const tip=now?`<div class="note"><strong>${k==='rest'?'Feel like working out anyway?':k===g.k?'Picked for today':'Your choice for today'}</strong><p>${k===g.k||k==='rest'?g.why:'The app suggested '+low(W[g.k].n)+'. '+g.why}</p>${k!==g.k?`<button class="b" id="usepick" data-pick="${g.k}">Do ${low(W[g.k].n)}</button>`:''}<label class="muted" for="pick" style="display:block;margin-top:8px">Or choose today's workout</label><select id="pick">${Object.keys(W).map(x=>`<option value="${x}"${x===k?' selected':''}>${W[x].n}</option>`).join('')}</select></div>`:sel<wd()?`<div class="note"><label for="waspick"><strong>Which workout did you do?</strong></label><select id="waspick">${Object.keys(W).map(x=>`<option value="${x}"${x===k?' selected':''}>${W[x].n}</option>`).join('')}</select></div>`:S.set[dateOf(sel)]?`<p class="muted">You chose this workout.${hint?' The app would suggest '+low(W[hint].n)+'.':''}</p>`:k!==S.week[sel]?`<p class="muted">Changed from ${low(W[S.week[sel]].n)} to fit what you've done.</p>`:'<p class="muted">This is the plan. It adjusts as you log workouts.</p>';
  $('v-today').innerHTML=`<p class="muted">${dayName()}${sel===wd()?', today':sel<0?', last week':''}${S.aim?'. Goal: '+low(AIM[S.aim].n):''}</p>${S.aim?'':'<div class="note"><strong>What is your goal?</strong><p>Your sets, reps and rests change to match. You can switch any time in My week.</p>'+aims('w')+'</div>'}${now&&!wd()?`<button class="b" id="lastsun" style="margin-bottom:12px">Add a workout for Sunday</button>`:''}${now?askBox():''}<h2>${w.n}</h2>${tip}`+(k==='rest'?`<p>Muscles get stronger while they recover. A walk or some gentle stretching is plenty.</p><button class="b" data-go="plan">Change my week</button>`:
  `<p>${k==='cardio'?'Start easy for the first 5 minutes, and slow down for the last few. Tap the circle when you finish a machine.':`Warm up with 5 minutes of easy cardio. ${AR[k].length&&k!=='arms'?'Then go top to bottom: big lifts first while you are fresh, and any longer cardio last. ':''}Tap a set once if you got every rep. Tap again for each rep you missed. The rest timer starts by itself.`}</p><details><summary>Why this workout</summary><p>${w.y}</p></details>${sel!==wd()?`<p class="muted">What you enter here is saved for ${sel<wd()?dayName():'today'}.</p>`:''}${plusBox(k)}${catchBox(k)}<div class="list">`+items(k).filter(x=>by[x.id].a!=='Cardio').map(({id,o,from,own,src,left})=>{const m=by[id],e=L[id]||{s:[],w:''},p=last(id),c=!lift(m);
  const alts=M.filter(x=>x.id===id||has(x.id)&&(x.g===m.g||x.a===m.a)&&!here.includes(x.id));
@@ -492,7 +498,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if(t.a){area=t.a;draw()}
  else if(t.has){S.off=has(t.has)?[...S.off,t.has]:S.off.filter(x=>x!==t.has);save();draw()}
  else if(t.on)flip(+t.on);
- else if(t.p){S.pick=null;S.week=[...P[t.p]];save();draw()}
+ else if(t.p){S.pick=null;S.set={};S.week=[...P[t.p]];save();draw()}
  else if(b.id==='more'){end+=30000;clock()}else if(b.id==='skip')stop();
  else if(b.id==='lastsun'){sel=-1;draw();scrollTo(0,0)}
  else if(b.id==='copy'){const x=JSON.stringify(S);$('backup').value=x;(navigator.clipboard?.writeText(x)??Promise.reject()).then(()=>$('msg').textContent='Copied. Paste it into Notes to keep it.',()=>$('msg').textContent='Select the text in the box and copy it.')}
@@ -501,7 +507,7 @@ document.addEventListener('input',ev=>{roll();const t=ev.target;if(t.id==='q')ma
 document.addEventListener('change',ev=>{roll();const t=ev.target,ck=kind(sel);if(t.id==='cadd'){if(t.value){const c=cars(ck);setCar(ck,share([...c.map(x=>x.id),t.value],sum(c.map(x=>x.min))||15))}}
  else if(t.dataset.cs){const L=sel<=wd()&&S.log[logDay()],o=t.dataset.cs,c=cars(ck);if(L&&L[o]&&o!==t.value){L[t.value]=L[o];delete L[o]}setCar(ck,c.map(x=>[x.id===o?t.value:x.id,x.min]))}
  else if(t.dataset.cm)setCar(ck,cars(ck).map(x=>[x.id,x.id===t.dataset.cm?mm(t.value):x.min]));
- else if(t.dataset.swap){S.swap[t.dataset.swap]=t.value;save();draw()}else if(t.id==='waspick'){S.was[dateOf(sel)]=t.value;save();draw()}else if(t.id==='pick'){S.pick={d:today(),k:t.value};save();draw()}else if(t.dataset.k){S.week[t.dataset.k]=t.value;save();draw()}});
+ else if(t.dataset.swap){S.swap[t.dataset.swap]=t.value;save();draw()}else if(t.id==='waspick'){S.was[dateOf(sel)]=t.value;save();draw()}else if(t.id==='pick'){S.pick={d:today(),k:t.value};save();draw()}else if(t.dataset.k){const i=+t.dataset.k;S.week[i]=t.value;if(i===wd())S.pick={d:today(),k:t.value};else if(i>wd())S.set[dateOf(i)]=t.value;save();draw()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(seen!==today()||over&&!late())){seen=today();seenWeek=dateOf(0);over=late();sel=over?wd()-1:wd();draw()}});
 draw();
 const hot=window.claude?.hot;
