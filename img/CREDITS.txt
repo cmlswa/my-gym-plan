@@ -1,0 +1,3 @@
+Exercise demos in this folder are from open-exercises-3d 1.2.0 (https://github.com/yupipi93/open-exercises-3d) by gym-week.
+License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Images unchanged; files renamed.
+Adapted by them from Z-Anatomy by Gauthier Kervyn (CC BY-SA 4.0, https://github.com/Z-Anatomy/Models-of-human-anatomy) and BodyParts3D, (c) The Database Center for Life Science (CC BY 4.0, https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html).
