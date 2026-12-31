@@ -128,6 +128,8 @@ section[hidden]{display:none}
 <h2 class="gap">What's new</h2><p>What changed in the app, newest first. This list stays here, so come back any time.</p>
 <h3 class="gap">December 31, 2026</h3>
 <p style="margin-top:14px"><strong>During your workout</strong></p><ul class="ups">
+<li><strong>Easier on your battery:</strong> the app does less work behind the scenes, and its sound turns off when your rest is over.</li>
+<li><strong>Demos:</strong> only one moves at a time. Tap Play demo to start another one again.</li>
 <li><strong>Replacements:</strong> when you remove an exercise, the new one always fits that day's muscles, so no back exercises on chest day.</li>
 <li><strong>Weights with a comma:</strong> 1,000 now saves as 1000 instead of 1.</li>
 <li><strong>Cardio minutes:</strong> if you leave the box blank or type 0, your old number comes back instead of turning into 15.</li>
@@ -266,7 +268,7 @@ const moved=e=>(e.g||null)!==(S.aim||null);
 const whole=e=>{const n=e?.n===4?4:3;return!!e&&e.s.filter(Boolean).length===n&&e.r?.length===n&&e.r.every(x=>x>0)};
 const P={'1 day':['fullA','rest','rest','rest','rest','rest','rest'],'2 days':['fullA','rest','rest','fullB','rest','rest','rest'],'3 days':['legs','rest','push','rest','pull','rest','rest'],'4 days':['quads','push','rest','hams','pull','rest','rest'],'5 days':['push','quads','pull','hams','push','rest','rest'],'6 days':['push','quads','pull','hams','push','legs','rest']};
 // Goes up with every update, as date plus 2 digits. An open tab compares its own number with the one online
-const VER=2026123117;
+const VER=2026123118;
 const KEY='gymweek1',fresh=()=>({week:[...P['3 days']],off:[],swap:{},log:{},pick:null,no:[],aim:null,car:{},plus:[],keep:{},first:null,steady:false,stay:[],todo:{},skip:{},extra:{},more:{},was:{},set:{},at:null,quiet:false,bk:null,bkno:null,notes:{},short:null,seen:{},hide:[],upd:0,v:4});
 const obj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 // First day: the app has no history, so she says what she trained yesterday
@@ -471,6 +473,10 @@ const V={thrust:1,facepull:1,hammer:1,triext:1,backext:1,decline:1,inout:1,legpr
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pic=id=>`<img loading="lazy" src="img/${id}.webp" alt="${V[id]?'Moving demo':'Picture'} of ${by[id].n}">`;
 const demo=m=>!(m.id in V)?'':`<div class="demo">${calm&&V[m.id]?`<button class="b" data-demo="${m.id}">Play demo</button>`:pic(m.id)}</div>${m.id==='lat'?'<p class="muted">The demo uses two handles. A straight bar works the same way.</p>':''}`;
+// Only one demo moves at a time: opening one stops the rest, and closing one stops it. The box keeps its size, so nothing jumps
+const still=c=>{const i=c.querySelector('img'),id=i?.getAttribute('src').slice(4,-5);if(V[id])c.innerHTML=`<button class="b" data-demo="${id}">Play demo</button>`};
+const play=(c,id)=>{for(const x of document.querySelectorAll('details[open]>.demo'))if(x!==c)still(x);if(id)c.innerHTML=pic(id)};
+document.addEventListener('toggle',ev=>{const c=ev.target.querySelector?.(':scope>.demo');if(!c)return;if(!ev.target.open)still(c);else if(!calm&&(c.querySelector('[data-demo]')||V[c.querySelector('img')?.getAttribute('src').slice(4,-5)]))play(c,c.querySelector('[data-demo]')?.dataset.demo)},true);
 // The X in the corner takes an exercise out of every workout; the message that follows lets her undo it
 const nope=(m,p)=>`<button class="x" id="${p}-${m.id}" data-no="${m.id}" aria-label="Don't offer ${low(m.n)} again" title="Don't offer this again"><span aria-hidden="true">&times;</span></button>`;
 const see=(m,x)=>`<summary>${m.id in V?(V[m.id]?'Watch demo':'See picture'):m.id in MAT?'How to do it':'How to use it'}${m.id in V?x:x.replace(' and steps','')}</summary>${demo(m)}`;
@@ -682,7 +688,9 @@ function needs(){const n={Quads:0,Hamstrings:0,Glutes:0,'Chest and shoulders':0,
  const row=(l,v,t,u)=>`<div class="need"><div class="row"><strong>${l}</strong><span>${v} ${u}, target ${t}</span></div><i><b style="width:${Math.min(100,v/t*100)}%"></b></i></div>`;
  const d=S.week.filter(k=>AR[k].length).length;
  $('needs').innerHTML=row('Strength days',d,2,d===1?'day':'days')+Object.entries(n).map(([l,v])=>row(l,v,10,'sets')).join('')+row('Cardio machines, about',c,150,'minutes')+`<p>Arms get ${arm} direct sets, plus work from every press and pull.</p><p>${d<2?'One strength day is a real start, but adults are advised to do at least two. ':''}About 10 sets a week is a good aim for building muscle, and fewer still helps. Make up cardio with brisk walks or a cardio-only day${c>=150?', if you like':''}. Aim for 7 or more hours of sleep a night too.</p>`}
-function draw(){const f=document.activeElement?.id;bar();work();mach();plan();needs();prog();
+// Only the page she is looking at is built. The others are emptied and built again when she opens them
+function draw(){const f=document.activeElement?.id;bar();if(view==='today')work();else{$('v-today').innerHTML='';shown={d:dateOf(sel),k:kind(sel)}}
+ if(view==='machines')mach();else $('mlist').innerHTML='';if(view==='plan'){plan();needs()}if(view==='progress')prog();else $('v-progress').innerHTML='';
  for(const v of['today','progress','machines','plan','updates'])$('v-'+v).hidden=v!==view;
  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  if(f)$(f)?.focus({preventScroll:true})}
@@ -698,14 +706,18 @@ const paint=id=>{if($('fin'))$('fin').hidden=!did(logDay());const m=by[id],e=ent
 let end=0,tick=0;
 // Rest sound: Safari only allows sound that was readied by a tap, so the tap that starts the timer readies it
 let ac=null,lock=null,asking=false;
-const wakeSound=()=>{if(S.quiet)return;try{if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}ac=new (window.AudioContext||window.webkitAudioContext)()}if(ac.state!=='running')ac.resume()?.catch?.(()=>{})}catch{}};
+let hushT=0;
+// Left on, the sound system drains the battery, so it goes off once the beep is over, when she mutes it, or when she leaves the app
+const hushNow=()=>{clearTimeout(hushT);try{ac?.suspend()?.catch?.(()=>{})}catch{}},hush=()=>{clearTimeout(hushT);hushT=setTimeout(hushNow,2500)};
+const wakeSound=()=>{clearTimeout(hushT);if(S.quiet)return;try{if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}ac=new (window.AudioContext||window.webkitAudioContext)()}ac.resume()?.catch?.(()=>{})}catch{}};
 const beep=()=>{if(S.quiet||!ac)return;const play=()=>{for(const i of[0,1,2]){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.05+i*.3;o.frequency.value=i<2?880:1175;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.24);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.26)}};try{if(ac.state==='running')play();else ac.resume()?.then?.(play,()=>{})}catch{}};
 const bell=()=>{const b=$('bell');b.setAttribute('aria-label',S.quiet?'Turn rest sound on':'Turn rest sound off');b.innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${S.quiet?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'}</svg>`};
 // Keep the screen on only while the rest timer is showing
 const awake=async()=>{if($('rest').hidden){const l=lock;lock=null;l?.release().catch(()=>{});return}if(lock&&!lock.released||asking||document.hidden||!navigator.wakeLock)return;asking=true;try{lock=await navigator.wakeLock.request('screen')}catch{}asking=false;if($('rest').hidden)awake()};
-const clock=()=>{const s=Math.ceil((end-Date.now())/1000);if(s<=0){if(Date.now()-end<5000)beep();stop();return}$('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const stop=()=>{clearInterval(tick);$('rest').hidden=true;awake()};
-const start=s=>{end=Date.now()+s*1000;clearInterval(tick);tick=setInterval(clock,250);$('rest').hidden=false;bell();wakeSound();clock();awake()};
+// Runs once a second, right when the number changes
+const clock=()=>{clearTimeout(tick);const left=end-Date.now(),s=Math.ceil(left/1000);if(s<=0){if(Date.now()-end<5000)beep();stop();return}$('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');tick=setTimeout(clock,left-(s-1)*1000+5)};
+const stop=()=>{clearTimeout(tick);$('rest').hidden=true;hush();awake()};
+const start=s=>{end=Date.now()+s*1000;$('rest').hidden=false;bell();wakeSound();clock();awake()};
 // Remove an exercise for good, say what replaces it, and allow undo
 let gone=[],goneT=0,xAt={t:0,x:0,y:0};
 // After something is removed, whatever slides under her finger is there by accident, so a second tap in that spot within a second is a slip
@@ -765,7 +777,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if(t.bksave)bkSave();else if(t.bkload)$('bkfile').click();else if(t.bklater){S.bkno=today();save();draw()}else if(b.id==='boxyes')bkLoad();else if(b.id==='boxno')shut()
  else if(t.aim){S.aim=t.aim;save();draw()}
  else if(t.no){mark(ev);drop(t.no)}else if(t.yes)back([t.yes]);else if(b.id==='undo'){if(goneCar)carBack(goneCar);if(gone.length||goneCar)back(gone)}
- else if(t.demo)b.parentElement.innerHTML=pic(t.demo);
+ else if(t.demo)play(b.parentElement,t.demo);
  else if(t.pick){S.pick={d:today(),k:t.pick};save();draw()}
  else if(t.nedit)noteTo(t.nedit);else if(t.ndone)noteTo(null)
  else if(t.hd){if(fixing)fixEnd();if(S.log[t.hd]?.[t.hid]){fixing={id:t.hid,d:t.hd,was:JSON.stringify(S.log[t.hd][t.hid])};rehist(t.hid,`fs-${t.hid}-0`)}}
@@ -810,7 +822,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if(t.has){S.off=has(t.has)?[...S.off,t.has]:S.off.filter(x=>x!==t.has);save();draw()}
  else if(t.on)flip(+t.on);
  else if(t.p){S.pick=null;S.set={};S.week=[...P[t.p]];save();draw()}
- else if(b.id==='more'){end+=30000;clock()}else if(b.id==='skip')stop();else if(b.id==='bell'){S.quiet=!S.quiet;save();bell();if(!S.quiet){wakeSound();beep()}}
+ else if(b.id==='more'){end+=30000;clock()}else if(b.id==='skip')stop();else if(b.id==='bell'){S.quiet=!S.quiet;save();bell();if(S.quiet)hushNow();else{wakeSound();beep()}}
  else if(b.id==='lastsun'){sel=-1;draw();scrollTo(0,0)}
  else if(b.id==='copy'){const x=JSON.stringify(S);$('backup').value=x;(navigator.clipboard?.writeText(x)??Promise.reject()).then(()=>{bkDone();$('msg').textContent='Copied. Paste it into Notes to keep it.'},()=>$('msg').textContent='Select the text in the box and copy it.')}
  else if(b.id==='restore'){try{const o=JSON.parse($('backup').value);if(!obj(o)||!Array.isArray(o.week))throw 0;$('msg').textContent='';bkAsk(o)}catch{$('msg').textContent='That text is not a backup from this app. Nothing changed.'}}});
@@ -820,7 +832,7 @@ document.addEventListener('change',ev=>{if(sync())setTimeout(draw);roll();const 
  else if(t.dataset.cs){const L=sel<=wd()&&S.log[logDay()],o=t.dataset.cs,c=carsNow(ck);if(L&&L[o]&&o!==t.value){L[t.value]=L[o];delete L[o]}setCar(ck,c.map(x=>[x.id===o?t.value:x.id,x.min]))}
  else if(t.dataset.cm)setCar(ck,carsNow(ck).map(x=>[x.id,x.id===t.dataset.cm&&Math.round(+t.value)>0?mm(t.value):x.min])); // blank or 0 puts the old number back
  else if(t.dataset.swap){S.swap[t.dataset.swap]=t.value;save();draw()}else if(t.id==='waspick'){S.was[dateOf(sel)]=t.value;save();draw()}else if(t.id==='pick'){S.pick={d:today(),k:t.value};save();draw()}else if(t.dataset.k){const i=+t.dataset.k;S.week[i]=t.value;if(i===wd())S.pick={d:today(),k:t.value};else if(i>wd())S.set[dateOf(i)]=t.value;save();draw()}});
-document.addEventListener('visibilitychange',()=>{awake();if(document.hidden)return;if(Date.now()-checked>6e5)check();const newer=sync();if(newer||seen!==today()||over&&!late()){if(newer&&seen===today()&&!(over&&!late())){draw();return}seen=today();seenWeek=dateOf(0);over=late();sel=over?wd()-1:wd();draw()}});
+document.addEventListener('visibilitychange',()=>{awake();if(document.hidden){hushNow();return}if(ac&&!$('rest').hidden)wakeSound();if(Date.now()-checked>6e5)check();const newer=sync();if(newer||seen!==today()||over&&!late()){if(newer&&seen===today()&&!(over&&!late())){draw();return}seen=today();seenWeek=dateOf(0);over=late();sel=over?wd()-1:wd();draw()}});
 draw();check();
 // Keep a copy on the phone so the app opens with no signal
 if(!window.claude&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
